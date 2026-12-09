@@ -1,7 +1,7 @@
+@use('App\Support\Price')
 <x-layouts.app :title="__('home.title')">
     <x-hero image="images/heroes/home.jpg" :title="__('home.hero')" full />
 
-    {{-- Welcome: about Hotel Reina | contacts + logo (template layout) --}}
     <section class="section">
         <div class="container welcome">
             <div class="welcome__text">
@@ -18,7 +18,6 @@
         </div>
     </section>
 
-    {{-- Rooms banner --}}
     <section class="banner">
         <img class="banner__image" src="{{ asset('images/heroes/rooms.jpg') }}" alt="" loading="lazy">
         <div class="banner__content">
@@ -28,7 +27,6 @@
         </div>
     </section>
 
-    {{-- Carousel: the hotel's spaces --}}
     <section class="section">
         <div class="container">
             <h2 class="title-xl section-head">{{ __('home.spaces_heading') }}</h2>
@@ -56,7 +54,6 @@
         </div>
     </section>
 
-    {{-- Three centred cards with price (template layout): the hotel's rooms --}}
     <section class="section section--tight-top">
         <div class="container">
             <h2 class="title-xl section-head">{{ __('home.rooms_heading') }}</h2>
@@ -69,7 +66,7 @@
                         <div class="card__body">
                             <h3 class="offer-card__title">{{ $room->name }}</h3>
                             <p class="offer-card__subtitle">{{ $room->tagline }}</p>
-                            <p class="offer-card__price">{{ \App\Support\Price::from($room->price_from) }}</p>
+                            <p class="offer-card__price">{{ Price::from($room->price_from) }}</p>
                             <div class="card__actions">
                                 <a class="btn" href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span class="visually-hidden">: {{ $room->name }}</span></a>
                             </div>

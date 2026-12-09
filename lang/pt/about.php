@@ -10,7 +10,6 @@ return [
     'stats' => [
         'stars' => 'estrelas',
         'years' => 'anos de experiência',
-        'location' => 'Marracuene, Maputo',
     ],
 
     'values_title' => 'O que nos define',

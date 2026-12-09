@@ -1,0 +1,5 @@
+.logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; color: inherit; }
+.logo__name { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: .02em; }
+.logo__slogan { margin-top: 4px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; }
+.logo--lg .logo__name { font-size: 34px; }
+.logo--lg .logo__slogan { font-size: 10px; }

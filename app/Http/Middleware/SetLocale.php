@@ -9,10 +9,8 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\URL;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Applies the {locale} URL prefix: sets the app language, makes route()
- * fill in the current locale automatically, and remembers the choice.
- */
+// Applies the {locale} URL prefix: sets the app language, lets route() fill
+// in the current locale on its own and remembers the choice in a cookie.
 class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
@@ -27,7 +25,7 @@ class SetLocale
         app()->setLocale($locale);
         URL::defaults(['locale' => $locale]);
 
-        // Controllers don't receive {locale} as an argument: it is read from app()->getLocale().
+        // Controllers read the language from app()->getLocale(), not from their arguments.
         $route->forgetParameter('locale');
 
         Cookie::queue(config('localization.cookie'), $locale, config('localization.cookie_minutes'));

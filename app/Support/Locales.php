@@ -5,9 +5,7 @@ namespace App\Support;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-/**
- * Single source of truth for the site's languages (config/localization.php).
- */
+// The site's languages, as configured in config/localization.php.
 class Locales
 {
     /** @return array<string, array{name: string, flag: string, hreflang: string, og: string}> */
@@ -32,15 +30,14 @@ class Locales
         return $locale !== null && array_key_exists($locale, self::all());
     }
 
+    /** @return array{name: string, flag: string, hreflang: string, og: string} */
     public static function current(): array
     {
         return self::all()[app()->getLocale()] ?? self::all()[self::default()];
     }
 
-    /**
-     * Language for a visitor arriving without one in the URL:
-     * remembered choice (cookie) → browser language → default.
-     */
+    // Language for a visitor arriving without one in the URL:
+    // remembered choice (cookie), then browser language, then the default.
     public static function preferred(Request $request): string
     {
         $cookie = $request->cookie(config('localization.cookie'));
@@ -58,14 +55,10 @@ class Locales
         return self::default();
     }
 
-    /**
-     * URL of the page currently being viewed, in another language.
-     * Falls back to that language's home page when there is no named route
-     * (e.g. on an error page).
-     *
-     * The query string is kept for visitors (?reason=room stays selected)
-     * but dropped for hreflang alternates, which must be canonical URLs.
-     */
+    // URL of the current page in another language, or that language's home page
+    // when the page has no named route (an error page, for example).
+    // Visitors keep the query string (?reason=room stays selected); hreflang
+    // alternates drop it because they must be canonical URLs.
     public static function switchUrl(string $locale, bool $withQuery = true): string
     {
         $route = Route::current();

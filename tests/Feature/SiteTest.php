@@ -161,8 +161,6 @@ class SiteTest extends TestCase
         $this->assertSame('en', NewsletterSubscriber::first()->locale);
     }
 
-    /* ---------- Languages ---------- */
-
     public static function languages(): array
     {
         return [
@@ -239,8 +237,9 @@ class SiteTest extends TestCase
 
         foreach (glob(lang_path('en/*.php')) as $file) {
             $group = basename($file);
-            if (in_array($group, ['auth.php', 'pagination.php', 'passwords.php', 'validation.php'], true)) {
-                continue; // framework files: missing keys fall back to English
+            if ($group === 'validation.php') {
+                // Validation messages fall back to Laravel's English ones.
+                continue;
             }
             $expected = $flatten(require $file);
 
@@ -267,7 +266,7 @@ class SiteTest extends TestCase
         }
     }
 
-    /** Prices are printed with typographic spaces: "4\u{202F}000\u{00A0}MT". */
+    // Prices are printed with typographic spaces: "4\u{202F}000\u{00A0}MT".
     private function price(string $text): string
     {
         return str_replace(' MT', "\u{00A0}MT", preg_replace('/(\d) (\d)/', "\$1\u{202F}\$2", $text));

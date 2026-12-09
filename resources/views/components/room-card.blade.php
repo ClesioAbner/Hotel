@@ -1,6 +1,7 @@
-{{-- Room card (rooms page, home page, "other rooms"). Facts appear only when known. --}}
 @props(['room'])
+@use('App\Support\Price')
 @php
+    // Facts appear only once the hotel has confirmed them.
     $facts = array_filter([
         'user' => $room->guests,
         'area' => $room->size,
@@ -14,7 +15,7 @@
     </a>
     <div class="card__body">
         <h3 class="room-card__title"><a href="{{ route('rooms.show', $room) }}">{{ $room->name }}</a></h3>
-        <p class="room-card__price">{{ \App\Support\Price::from($room->price_from) }}</p>
+        <p class="room-card__price">{{ Price::from($room->price_from) }}</p>
         <p>{{ $room->tagline }}</p>
         @if ($facts)
             <ul class="facts">

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,9 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'locale' => \App\Http\Middleware\SetLocale::class,
+            'locale' => SetLocale::class,
         ]);
-        // The language cookie holds no secret; leaving it unencrypted keeps it readable by the front end.
+        // The language cookie holds no secret, so it stays readable without decryption.
         $middleware->encryptCookies(except: ['locale']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

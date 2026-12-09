@@ -16,7 +16,7 @@ class ContactController extends Controller
 
         return view('pages.contact', [
             'reasons' => $reasons,
-            // ?reason=room preselects the dropdown (used by "Book a room", "Book a table", …)
+            // ?reason=room preselects the dropdown (links such as "Book a room" use it).
             'selectedReason' => in_array($request->query('reason'), $reasons, true) ? $request->query('reason') : null,
         ]);
     }
@@ -30,7 +30,8 @@ class ContactController extends Controller
 
         ContactMessage::create([
             ...$request->safe()->except('website'),
-            'locale' => app()->getLocale(), // so the team can reply in the guest's language
+            // Lets the team reply in the guest's language.
+            'locale' => app()->getLocale(),
         ]);
 
         return to_route('contact')->withFragment('contactform')->with('contact_sent', true);

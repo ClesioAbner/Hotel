@@ -1,0 +1,30 @@
+.welcome { display: grid; grid-template-columns: 1fr 1fr; }
+.welcome__text { padding-right: 60px; border-right: 1px solid var(--gold); display: grid; gap: 30px; align-content: start; }
+.welcome__text > * { max-width: 500px; }
+.welcome__side { padding-left: 60px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 40px; }
+.welcome__logo { color: var(--ink); }
+.welcome__contacts { justify-items: center; }
+
+.venue-tile { position: relative; display: block; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 660 / 790; color: var(--white); }
+.venue-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.venue-tile::after { content: ""; position: absolute; inset: 0; background: rgba(26, 20, 16, .75); opacity: 0; transition: opacity .4s var(--ease-fade); }
+.venue-tile__body {
+    position: absolute; inset: 0; z-index: 1; padding: 40px;
+    display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center;
+    opacity: 0; transition: opacity .4s var(--ease-fade);
+}
+.venue-tile__name { font-size: clamp(32px, 3vw, 44px); }
+.venue-tile__text { max-width: 46ch; font-size: 15px; }
+.venue-tile:hover::after, .venue-tile:focus-visible::after,
+.venue-tile:hover .venue-tile__body, .venue-tile:focus-visible .venue-tile__body { opacity: 1; }
+
+@media (max-width: 809.98px) {
+    .welcome { grid-template-columns: 1fr; gap: 50px; }
+    .welcome__text { border-right: 0; padding-right: 0; }
+    .welcome__side { padding-left: 0; }
+}
+
+/* Touch screens have no hover: show the text, as the template does on mobile. */
+@media (hover: none) {
+    .venue-tile::after, .venue-tile__body { opacity: 1; }
+}

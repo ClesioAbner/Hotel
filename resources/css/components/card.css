@@ -1,0 +1,15 @@
+.card { background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; }
+.card__media { overflow: hidden; aspect-ratio: 16 / 9; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; }
+.card__body { padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.card__actions { margin-top: auto; padding-top: 10px; }
+
+.offer-card .card__media { aspect-ratio: 432 / 300; }
+.offer-card .card__body { text-align: center; align-items: center; padding: 30px 30px 48px; gap: 0; }
+.offer-card .card__actions { padding-top: 30px; }
+.offer-card__title { font-size: clamp(30px, 2.6vw, 40px); }
+.offer-card__subtitle { font-family: var(--serif); font-size: 24px; margin-top: 6px; max-width: 24ch; }
+.offer-card__price { margin-top: 24px; font-weight: 500; }
+
+.room-card__title { font-size: 32px; }
+.room-card__price { font-size: 15px; font-weight: 500; color: var(--gold-dark); margin-top: -6px; }

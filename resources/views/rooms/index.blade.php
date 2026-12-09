@@ -9,7 +9,6 @@
         </div>
     </section>
 
-    {{-- Tabs as in the template (Rooms | Suites). Without JS every panel stays visible. --}}
     <section class="section section--tight-top">
         <div class="container" data-tabs>
             @php($groups = $rooms->groupBy('category'))

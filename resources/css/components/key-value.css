@@ -1,0 +1,7 @@
+.kv { display: grid; }
+.kv__row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.kv__row dt { font-weight: 600; }
+.kv__row dd { margin: 0; text-align: right; }
+
+.list-rows li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list-rows svg { width: 20px; height: 20px; color: var(--gold); flex: none; }

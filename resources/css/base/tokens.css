@@ -1,0 +1,32 @@
+/* Fonts (--font-serif, --font-sans) are injected by the Vite fonts plugin, see vite.config.js. */
+:root {
+    --gold: #c19b59;
+    --gold-dark: #a8854a;
+    --brown: #8a7055;
+    --ink: #1a1410;
+    --cream: #f5ede0;
+    --white: #fff;
+    --line: #dccaa5;
+    --line-soft: #e9dcc4;
+    --error: #b3412e;
+
+    --serif: var(--font-serif, 'Cormorant Garamond'), Georgia, serif;
+    --sans: var(--font-sans, 'Jost'), system-ui, sans-serif;
+
+    --gutter: 50px;
+    --container: 1340px;
+    --section: 150px;
+    --header-h: 76px;
+
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    --ease-out: cubic-bezier(.2, .65, .3, 1);
+    --ease-fade: cubic-bezier(.44, 0, .56, 1);
+}
+
+@media (max-width: 1099.98px) {
+    :root { --gutter: 32px; --section: 110px; }
+}
+
+@media (max-width: 809.98px) {
+    :root { --gutter: 20px; --section: 80px; --header-h: 64px; }
+}

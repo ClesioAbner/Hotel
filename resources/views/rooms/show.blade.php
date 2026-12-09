@@ -1,3 +1,4 @@
+@use('App\Support\Price')
 @php
     // Facts and amenities appear only once the hotel has confirmed them (database/data/rooms.php).
     $facts = array_filter([
@@ -19,7 +20,7 @@
 <x-layouts.app :title="$room->name" :description="$room->tagline" :og-image="$room->image">
     <x-hero :image="$room->image" :title="$room->name">
         <a class="btn" href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_now') }}</a>
-        <p class="hero__price">{{ \App\Support\Price::from($room->price_from) }}</p>
+        <p class="hero__price">{{ Price::from($room->price_from) }}</p>
     </x-hero>
 
     <section class="section">

@@ -11,7 +11,7 @@
 
     <section class="section section--tight-top" id="contactform">
         <div class="container split split--top">
-            <div class="stack" style="justify-items: stretch">
+            <div class="stack stack--stretch">
                 <h2 class="title-md">{{ __('contact.form_title') }}</h2>
 
                 @if (session('contact_sent'))
@@ -95,7 +95,7 @@
                 @foreach (config('hotel.departments') as $department)
                     <div class="kv__row">
                         <dt>{{ __("contact.departments.{$department['key']}") }}</dt>
-                        <dd style="text-align: left"><a href="mailto:{{ $department['email'] }}">{{ $department['email'] }}</a></dd>
+                        <dd><a href="mailto:{{ $department['email'] }}">{{ $department['email'] }}</a></dd>
                         <dd><a href="tel:{{ str_replace(' ', '', $department['phone']) }}">{{ $department['phone'] }}</a></dd>
                     </div>
                 @endforeach

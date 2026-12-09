@@ -1,17 +1,9 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Hotel Reina — hotel facts and page structure
-|--------------------------------------------------------------------------
-| Only facts and structure live here (contacts, images, order). Every text
-| the visitor reads is translated in lang/{pt,en,es,fr}/*.php; rooms live
-| in the database (database/data/rooms.php → HotelSeeder).
-|
-| Source: the hotel's official site https://hotelreina.co.mz and its
-| listing on welela.co.mz. Nothing here is invented: when the hotel
-| publishes more (restaurant, capacities, check-in times…), add it.
-*/
+// Hotel facts and page structure (contacts, images, order).
+// Texts live in lang/{pt,en,es,fr}/ and rooms in database/data/rooms.php.
+// Source: https://hotelreina.co.mz and the hotel's listing on welela.co.mz.
+// Add facts here only once the hotel publishes them (check-in times, capacities…).
 
 return [
 

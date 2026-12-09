@@ -47,7 +47,7 @@
         </div>
     </section>
 
-    <div class="container" style="padding-bottom: var(--section)">
+    <div class="container pb-section">
         <x-slideshow :images="['images/about/lobby-staff.jpg', 'images/contact/concierge.jpg', 'images/spaces/halls.jpg']" :label="__('about.gallery')" />
     </div>
 </x-layouts.app>

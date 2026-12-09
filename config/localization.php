@@ -1,18 +1,12 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Site languages
-|--------------------------------------------------------------------------
-| Every public URL is prefixed with one of these keys (/pt/rooms, /en/rooms…).
-| The first entry is the default; it is also used when a visitor's browser
-| language is not supported. Add a language by adding an entry here, a
-| lang/<key>/ folder, and the translations for the database content.
-|
-| flag     → file in public/images/flags/<flag>.svg
-| hreflang → value for <link rel="alternate" hreflang="…">
-| og       → value for <meta property="og:locale">
-*/
+// Every public URL starts with one of these keys (/pt/rooms, /en/rooms…).
+// The first one is the default, also used when the browser language is not supported.
+// To add a language: add it here, create lang/<key>/ and translate database/data/rooms.php.
+//
+// flag: file in public/images/flags/<flag>.svg
+// hreflang: value of <link rel="alternate" hreflang="…">
+// og: value of <meta property="og:locale">
 
 return [
 

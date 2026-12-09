@@ -1,16 +1,12 @@
 <?php
 
-/*
-| Hotel Reina rooms — content in every site language (pt, en, es, fr).
-|
-| Room types and prices (MT) as published by the hotel (hotelreina.co.mz):
-|   Executivo Lounge 12 000 MT · Quarto Superior 4 000 – 6 000 MT · Quartos Twins 5 000 MT
-| Confirm prices with reservations before publishing changes.
-|
-| Optional facts (guests, size, view, bed, amenities) are shown only when
-| filled in: add them here once the hotel confirms them, then run
-| `php artisan db:seed`.
-*/
+// Hotel Reina rooms in every site language. Run `php artisan db:seed` after editing.
+//
+// Prices in meticais as published by the hotel (hotelreina.co.mz), still to be confirmed:
+// Executivo Lounge 12 000, Quarto Superior 4 000 – 6 000, Quartos Twin 5 000.
+//
+// category: tab on the rooms page (room | executive).
+// guests, size, view, bed and amenities are optional and only shown when filled in.
 
 return [
     [

@@ -8,13 +8,8 @@ use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Public site — every page lives under a language prefix: /pt, /en, /es, /fr
-|--------------------------------------------------------------------------
-*/
-
-// "/" → the visitor's language (remembered choice, then browser language, then Portuguese).
+// Every page lives under a language prefix (/pt, /en, /es, /fr).
+// "/" sends visitors to their remembered language, then their browser language, then Portuguese.
 Route::get('/', fn (Request $request) => redirect()->route('home', ['locale' => Locales::preferred($request)]));
 
 Route::prefix('{locale}')
@@ -35,13 +30,13 @@ Route::prefix('{locale}')
 
         Route::post('/newsletter', [NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('newsletter.store');
 
-        // Pages from the original template that the hotel does not have: keep old links alive.
+        // The template had these pages; the hotel does not, so old links redirect.
         Route::get('/{old}/{rest?}', fn () => to_route('spaces', status: 301))
             ->where(['old' => 'wellness-spa|offers', 'rest' => '.*']);
         Route::get('/dining/{rest?}', fn () => to_route('home', status: 301))->where('rest', '.*');
     });
 
-// Old links without a language (/rooms, /contact…) keep working: redirect to the visitor's language.
+// Links from before the language prefix (/rooms, /contact…) redirect to the visitor's language.
 Route::get('{path}', fn (Request $request, string $path) => redirect(
     '/'.Locales::preferred($request).'/'.$path.($request->getQueryString() ? '?'.$request->getQueryString() : ''),
     301,

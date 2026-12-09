@@ -21,7 +21,6 @@ return [
     ],
 
     'language' => [
-        'label' => 'Idioma',
         'choose' => 'Escolher idioma',
     ],
 
@@ -33,7 +32,6 @@ return [
         'see_all_rooms' => 'Ver todos os quartos',
         'see_spaces' => 'Ver espaços e eventos',
         'plan_event' => 'Planear um evento',
-        'about' => 'Conhecer o hotel',
         'whatsapp' => 'Falar no WhatsApp',
         'map' => 'Ver no mapa',
         'submit' => 'Subscrever',

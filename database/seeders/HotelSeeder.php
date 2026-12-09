@@ -5,10 +5,7 @@ namespace Database\Seeders;
 use App\Models\Room;
 use Illuminate\Database\Seeder;
 
-/**
- * Hotel Reina rooms, in every site language (content in database/data/rooms.php).
- * Re-running is safe: rooms are matched by slug and updated.
- */
+// Loads the rooms from database/data/rooms.php. Safe to re-run: rooms are matched by slug.
 class HotelSeeder extends Seeder
 {
     public function run(): void
@@ -23,7 +20,7 @@ class HotelSeeder extends Seeder
             ]);
         }
 
-        // Rooms removed from the data file disappear from the site too.
+        // Rooms removed from the data file are removed from the site too.
         Room::whereNotIn('slug', array_column($rooms, 'slug'))->delete();
     }
 }

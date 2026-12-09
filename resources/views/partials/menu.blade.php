@@ -1,5 +1,4 @@
-{{-- Full-screen menu, as in the template: links on the left (blur-in one by one),
-     hotel details on the right (wide screens only), legal links at the bottom. --}}
+{{-- --i is the link index, used by the CSS to stagger the links when the menu opens. --}}
 <div class="site-menu" id="site-menu">
     <div class="site-menu__inner">
         <nav class="site-menu__nav" aria-label="{{ __('site.menu.label') }}">
