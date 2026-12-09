@@ -4,11 +4,15 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "format": "prettier --write resources/ vite.config.js",
+        "lint": "prettier --check resources/ vite.config.js"
     },
     "devDependencies": {
+        "@shufo/prettier-plugin-blade": "^1.16.3",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
+        "prettier": "^3.10.2",
         "vite": "^8.0.0"
     },
     "optionalDependencies": {
