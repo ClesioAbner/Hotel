@@ -18,5 +18,9 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "overrides": {
+        "glob": "15.0.5",
+        "minimatch": "11.0.13"
     }
 }
