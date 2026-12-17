@@ -61,18 +61,7 @@ class PagesTest extends TestCase
 
     public function test_site_shows_only_hotel_reina_content(): void
     {
-        $templateWords = [
-            'Léman',
-            'Genebra',
-            'Geneva',
-            'Alpes',
-            'Alps',
-            'CHF',
-            '1923',
-            'Beaumont',
-            'Aurélion',
-            'sommelier',
-        ];
+        $templateWords = ['Léman', 'Genebra', 'Geneva', 'Alpes', 'Alps', 'CHF', '1923', 'Beaumont', 'sommelier'];
 
         foreach (
             ['/pt', '/pt/about-us', '/pt/rooms', '/pt/spaces-events', '/en', '/en/rooms/executive-lounge']

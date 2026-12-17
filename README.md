@@ -2,7 +2,7 @@
 
 Site do **Hotel Reina** (Av. de Moçambique n.º 1718, Kumbeza, Marracuene) em **Laravel 13**, com Blade, CSS próprio e JavaScript simples, sem frameworks de front-end.
 
-> A estrutura, o visual e as animações são os do template Aurélion. Os textos, contactos, quartos e espaços são os do Hotel Reina, tirados de [hotelreina.co.mz](https://hotelreina.co.mz). **Ainda falta:** confirmar os preços dos quartos com o hotel e trocar as fotografias, que ainda são as do template.
+> A estrutura, o visual e as animações são os do template original. Os textos, contactos, quartos e espaços são os do Hotel Reina, tirados de [hotelreina.co.mz](https://hotelreina.co.mz). **Ainda falta:** confirmar os preços dos quartos com o hotel e trocar as fotografias, que ainda são as do template.
 
 ## Como correr
 
