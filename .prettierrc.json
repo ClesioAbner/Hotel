@@ -3,7 +3,7 @@
     "printWidth": 120,
     "tabWidth": 4,
     "singleQuote": true,
-    "plugins": ["@shufo/prettier-plugin-blade"],
+    "plugins": ["@prettier/plugin-php", "./prettier-plugin-blade.js"],
     "overrides": [
         {
             "files": "*.blade.php",
@@ -15,8 +15,19 @@
             }
         },
         {
+            "files": ["*.php"],
+            "excludeFiles": "*.blade.php",
+            "options": {
+                "parser": "php",
+                "phpVersion": "8.3",
+                "braceStyle": "per-cs"
+            }
+        },
+        {
             "files": "*.{yml,yaml}",
-            "options": { "tabWidth": 2 }
+            "options": {
+                "tabWidth": 2
+            }
         }
     ]
 }

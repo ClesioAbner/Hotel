@@ -5,10 +5,11 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "format": "prettier --write resources/ vite.config.js",
-        "lint": "prettier --check resources/ vite.config.js"
+        "format": "prettier --write .",
+        "lint": "prettier --check ."
     },
     "devDependencies": {
+        "@prettier/plugin-php": "^0.26.0",
         "@shufo/prettier-plugin-blade": "^1.16.3",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
