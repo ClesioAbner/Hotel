@@ -1,0 +1,87 @@
+# Verifica o código em cada pull request. O deploy.yml também o usa, antes de publicar.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  style:
+    name: Estilo do código
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          coverage: none
+      - run: npm ci
+      - run: composer install --no-interaction --prefer-dist
+      - name: Prettier
+        run: npm run lint
+      - name: Pint
+        run: vendor/bin/pint --test
+
+  tests:
+    name: Testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer install --no-interaction --prefer-dist
+      - name: Preparar o .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+      - run: php artisan test
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Construir
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: hotel-reina:local
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Ligar o site
+        run: |
+          sed "s|^APP_KEY=.*|APP_KEY=base64:$(openssl rand -base64 32)|" .env.example > .env
+          docker compose up --detach --no-build --wait
+      - name: Abrir as páginas principais
+        run: |
+          for path in pt en/rooms es/contact fr/spaces-events api/v1/rooms; do
+            curl --fail --silent --show-error --output /dev/null --write-out "%{http_code} /$path\n" "http://localhost:8000/$path"
+          done
+      - name: Mostrar os registos do site
+        if: failure()
+        run: docker compose logs
