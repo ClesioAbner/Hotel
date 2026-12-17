@@ -17,6 +17,7 @@ pint.json
 phpunit.xml
 .phpunit*
 tests
+docs
 *.md
 
 Dockerfile

@@ -54,7 +54,7 @@ jobs:
   deploy:
     name: Publicar no servidor
     needs: image
-    # Só corre depois de o servidor estar configurado no GitHub (ver o README).
+    # Só corre depois de o servidor estar configurado no GitHub (ver docs/publicar.md).
     if: vars.SSH_HOST != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
