@@ -1,10 +1,10 @@
 <?php
 
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\NewsletterController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\RoomController;
-use App\Http\Middleware\SetLocale;
+use App\Http\Controllers\Web\ContactController;
+use App\Http\Controllers\Web\NewsletterController;
+use App\Http\Controllers\Web\PageController;
+use App\Http\Controllers\Web\RoomController;
+use App\Http\Middleware\SetWebLocale;
 use App\Support\Locales;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -15,7 +15,7 @@ Route::get('/', fn(Request $request) => to_route('home', ['locale' => Locales::p
 // Todas as páginas têm o idioma no início do endereço: /pt, /en, /es ou /fr.
 Route::prefix('{locale}')
     ->whereIn('locale', Locales::keys())
-    ->middleware(SetLocale::class)
+    ->middleware(SetWebLocale::class)
     ->group(function () {
         Route::controller(PageController::class)->group(function () {
             Route::get('/', 'home')->name('home');

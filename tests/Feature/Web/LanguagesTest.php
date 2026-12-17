@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+namespace Tests\Feature\Web;
 
 use Illuminate\Support\Arr;
 use PHPUnit\Framework\Attributes\DataProvider;

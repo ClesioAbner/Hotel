@@ -4,6 +4,7 @@ namespace App\Support;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 // Idiomas do site, definidos em config/localization.php.
@@ -38,16 +39,28 @@ class Locales
         return self::all()[app()->getLocale()] ?? self::all()[self::default()];
     }
 
-    // Idioma para quem chega sem um no endereço:
-    // o último escolhido, depois os do navegador e, por fim, o idioma por omissão.
+    // Põe a aplicação neste idioma. A partir daqui, route() preenche o idioma sozinho.
+    public static function apply(string $locale): void
+    {
+        app()->setLocale($locale);
+        URL::defaults(['locale' => $locale]);
+    }
+
+    // Idioma para quem chega ao site sem um no endereço:
+    // o último escolhido ou, na primeira visita, o do navegador.
     public static function preferred(Request $request): string
     {
-        $browserLanguages = array_map(fn(string $language) => substr($language, 0, 2), $request->getLanguages());
+        $remembered = $request->cookie(config('localization.cookie'));
 
-        return collect([$request->cookie(config('localization.cookie')), ...$browserLanguages])->first(
-            fn(mixed $locale) => self::isSupported($locale),
-            self::default(),
-        );
+        return self::isSupported($remembered) ? $remembered : self::fromHeader($request);
+    }
+
+    // Primeiro idioma do cabeçalho Accept-Language que o site tem, ou o idioma por omissão.
+    public static function fromHeader(Request $request): string
+    {
+        $languages = array_map(fn(string $language) => substr($language, 0, 2), $request->getLanguages());
+
+        return array_values(array_intersect($languages, self::keys()))[0] ?? self::default();
     }
 
     // Endereço desta página noutro idioma. Se a página não tiver uma rota com nome
