@@ -48,10 +48,7 @@
                                 <span class="field__error">{{ $message }}</span>
                             @enderror
                         </div>
-                        <div class="hp" aria-hidden="true">
-                            <label for="nl-website">Website</label>
-                            <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off">
-                        </div>
+                        <x-honeypot id="nl-website" />
                         <button class="btn btn--outline-white btn--block"
                             type="submit">{{ __('site.actions.submit') }}</button>
                     </form>

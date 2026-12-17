@@ -1,6 +1,6 @@
 <?php
 
-// Texto común de la interfaz: cabecera, menú, pie, botones, etiquetas.
+// Texto comum da interface: cabeçalho, menu, rodapé, botões, rótulos.
 return [
     'slogan' => 'Tu Espacio, Tu Confort',
     'description' =>

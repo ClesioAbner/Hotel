@@ -10,19 +10,22 @@ return new class extends Migration {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->unique();
-            $table->string('category')->default('room'); // tab on the rooms page: room | executive
-            $table->json('name'); // translatable
-            $table->unsignedInteger('price_from')->nullable(); // MT; null = price on request
-            $table->json('tagline'); // translatable
-            $table->json('description'); // translatable
-            // Optional facts, shown only when known. Translatable except size.
+            $table->string('category')->default('room'); // separador na página dos quartos: room | executive
+            $table->unsignedInteger('price_from')->nullable(); // em meticais; null = preço sob consulta
+
+            // Textos em JSON, com uma versão por idioma.
+            $table->json('name');
+            $table->json('tagline');
+            $table->json('description');
+
+            // Características opcionais: só aparecem no site quando preenchidas.
             $table->json('guests')->nullable();
             $table->string('size')->nullable();
             $table->json('view')->nullable();
             $table->json('bed')->nullable();
             $table->string('image');
             $table->json('gallery')->nullable();
-            $table->json('amenities')->nullable(); // amenity keys (lang/*/site.php → amenities.items)
+            $table->json('amenities')->nullable(); // chaves de lang/*/site.php (amenities.items)
             $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
@@ -35,7 +38,7 @@ return new class extends Migration {
             $table->string('phone')->nullable();
             $table->string('reason');
             $table->text('message');
-            $table->string('locale', 5)->nullable(); // language the visitor used
+            $table->string('locale', 5)->nullable(); // idioma em que o visitante escreveu
             $table->timestamp('read_at')->nullable();
             $table->timestamps();
         });

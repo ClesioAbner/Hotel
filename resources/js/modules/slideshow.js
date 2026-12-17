@@ -2,7 +2,7 @@ import { prefersReducedMotion } from '../utils/motion';
 
 const AUTOPLAY_INTERVAL = 5000;
 
-// Cross-fading slideshow with arrows and dots; autoplay pauses while hovered.
+// Galeria com setas e pontos. Avança sozinha e pára enquanto o rato está por cima.
 export function initSlideshows() {
     document.querySelectorAll('[data-slideshow]').forEach((root) => {
         const slides = [...root.querySelectorAll('.slideshow__slide')];

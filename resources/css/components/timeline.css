@@ -1,4 +1,4 @@
-/* --progress (0–1) fills the gold line as the page scrolls, see resources/js/modules/timeline.js. */
+/* --progress (0 a 1) enche o traço dourado ao rolar. Ver resources/js/modules/timeline.js. */
 .timeline {
     position: relative;
     display: grid;

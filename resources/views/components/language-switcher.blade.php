@@ -1,8 +1,8 @@
 @props(['variant' => 'dropdown'])
 @use('App\Support\Locales')
 @php
-    // dropdown: flag and code that open a list (header). inline: every language side by side (mobile menu).
-    // Each link opens the same page in the other language.
+    // dropdown: bandeira que abre uma lista (cabeçalho). inline: idiomas lado a lado (menu do telemóvel).
+    // Cada link abre a mesma página no outro idioma.
     $locales = Locales::all();
     $current = app()->getLocale();
     $flag = fn(array $locale) => asset('images/flags/' . $locale['flag'] . '.svg');

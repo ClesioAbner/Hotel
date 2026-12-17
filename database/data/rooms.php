@@ -1,12 +1,13 @@
 <?php
 
-// Hotel Reina rooms in every site language. Run `php artisan db:seed` after editing.
+// Quartos do Hotel Reina em todos os idiomas do site.
+// Depois de alterar este ficheiro, correr: php artisan db:seed
 //
-// Prices in meticais as published by the hotel (hotelreina.co.mz), still to be confirmed:
+// Preços em meticais, como publicados em hotelreina.co.mz, ainda por confirmar com o hotel:
 // Executivo Lounge 12 000, Quarto Superior 4 000 – 6 000, Quartos Twin 5 000.
 //
-// category: tab on the rooms page (room | executive).
-// guests, size, view, bed and amenities are optional and only shown when filled in.
+// category: separador na página dos quartos (room | executive).
+// guests, size, view, bed e amenities são opcionais e só aparecem quando preenchidos.
 
 return [
     [

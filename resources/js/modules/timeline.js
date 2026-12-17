@@ -1,6 +1,6 @@
 import { onScroll, prefersReducedMotion } from '../utils/motion';
 
-// Rows and the gold line react when they reach 60% of the screen height, as in the template.
+// As linhas e o traço dourado reagem ao chegar a 60% da altura do ecrã, como no template.
 const TRIGGER_POINT = 0.6;
 
 export function initTimeline() {

@@ -1,5 +1,5 @@
-// The switcher is a <details> element and works without JavaScript.
-// This only adds closing it with Escape, a click outside or when focus leaves it.
+// O seletor é um elemento <details> e funciona sem JavaScript.
+// Este código só o fecha com Escape, com um clique fora ou quando o foco sai.
 export function initLanguageSwitcher() {
     document.querySelectorAll('[data-lang]').forEach((details) => {
         const summary = details.querySelector('summary');
@@ -10,7 +10,7 @@ export function initLanguageSwitcher() {
 
         details.addEventListener('keydown', (event) => {
             if (event.key !== 'Escape' || !details.open) return;
-            // Keep the full-screen menu open: Escape only closes the switcher.
+            // O Escape fecha só o seletor; o menu de ecrã inteiro continua aberto.
             event.stopPropagation();
             details.open = false;
             summary.focus();

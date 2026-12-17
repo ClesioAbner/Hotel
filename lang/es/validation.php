@@ -1,13 +1,12 @@
 <?php
 
-// Solo las reglas que usan los formularios del sitio; el resto recurre a lang/en.
+// Apenas as regras usadas pelos formulários do site; o resto cai para lang/en.
 return [
     'email' => 'El campo :attribute debe ser una dirección de correo válida.',
-    'in' => 'El valor seleccionado en :attribute no es válido.',
+    'enum' => 'El valor seleccionado en :attribute no es válido.',
     'max' => [
         'string' => 'El campo :attribute no puede tener más de :max caracteres.',
     ],
-    'prohibited' => 'El campo :attribute no está permitido.',
     'required' => 'El campo :attribute es obligatorio.',
     'string' => 'El campo :attribute debe ser texto.',
 

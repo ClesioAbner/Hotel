@@ -1,12 +1,12 @@
 <?php
 
-// Every public URL starts with one of these keys (/pt/rooms, /en/rooms…).
-// The first one is the default, also used when the browser language is not supported.
-// To add a language: add it here, create lang/<key>/ and translate database/data/rooms.php.
+// Todos os endereços públicos começam por uma destas chaves (/pt/rooms, /en/rooms…).
+// A primeira é o idioma por omissão, usado quando o do navegador não existe no site.
+// Para acrescentar um idioma: juntá-lo aqui, criar lang/<chave>/ e traduzir database/data/rooms.php.
 //
-// flag: file in public/images/flags/<flag>.svg
-// hreflang: value of <link rel="alternate" hreflang="…">
-// og: value of <meta property="og:locale">
+// flag: bandeira em public/images/flags/<flag>.svg
+// hreflang: idioma da página para os motores de busca
+// og: idioma da página para as redes sociais
 
 return [
     'locales' => [
@@ -16,7 +16,8 @@ return [
         'fr' => ['name' => 'Français', 'flag' => 'fr', 'hreflang' => 'fr-FR', 'og' => 'fr_FR'],
     ],
 
-    // Cookie that remembers the visitor's last chosen language (1 year).
+    // Cookie que guarda o último idioma escolhido, durante um ano.
+    // O nome também está em bootstrap/app.php.
     'cookie' => 'locale',
     'cookie_minutes' => 60 * 24 * 365,
 ];

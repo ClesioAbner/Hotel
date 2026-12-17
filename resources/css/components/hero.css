@@ -20,7 +20,7 @@
     min-height: 100svh;
 }
 
-/* --hero-shift is the parallax offset, updated on scroll by resources/js/modules/hero.js. */
+/* --hero-shift é o desvio da imagem ao rolar, calculado em resources/js/modules/hero.js. */
 .hero__image {
     position: absolute;
     inset: 0;

@@ -62,9 +62,9 @@
                         <select class="input" id="reason" name="reason" required>
                             <option value="" disabled @selected(!old('reason', $selectedReason))>
                                 {{ __('contact.placeholders.select') }}</option>
-                            @foreach ($reasons as $value)
-                                <option value="{{ $value }}" @selected(old('reason', $selectedReason) === $value)>
-                                    {{ __("contact.reasons.$value") }}</option>
+                            @foreach ($reasons as $reason)
+                                <option value="{{ $reason->value }}" @selected(old('reason', $selectedReason) === $reason->value)>
+                                    {{ $reason->label() }}</option>
                             @endforeach
                         </select>
                         @error('reason')
@@ -78,10 +78,7 @@
                             <span class="field__error">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="hp" aria-hidden="true">
-                        <label for="website">Website</label>
-                        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                    </div>
+                    <x-honeypot />
                     <button class="btn btn--block" type="submit">{{ __('contact.send') }}</button>
                 </form>
             </div>
@@ -97,28 +94,26 @@
             <dl class="kv mt-sm">
                 <div class="kv__row">
                     <dt>{{ __('contact.address') }}</dt>
-                    <dd>{!! collect(config('hotel.address'))->map(fn($l) => e($l))->implode('<br>') !!}<br><a href="{{ config('hotel.map_url') }}" target="_blank"
+                    <dd><x-address /><br><a href="{{ config('hotel.map_url') }}" target="_blank"
                             rel="noopener">{{ __('site.actions.map') }}</a></dd>
                 </div>
-                {{-- Trusted lang string: contains a <br> only --}}
+                {{-- Texto nosso, em lang/. Só contém um <br>. --}}
                 <div class="kv__row">
                     <dt>{{ __('contact.reception') }}</dt>
                     <dd>{!! __('contact.reception_hours') !!}</dd>
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.phone') }}</dt>
-                    <dd><a
-                            href="tel:{{ str_replace(' ', '', config('hotel.phone')) }}">{{ config('hotel.phone') }}</a>
-                    </dd>
+                    <dd><x-phone-link /></dd>
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.whatsapp') }}</dt>
-                    <dd><a href="https://wa.me/{{ config('hotel.whatsapp') }}" target="_blank"
+                    <dd><a href="{{ config('hotel.socials.WhatsApp') }}" target="_blank"
                             rel="noopener">{{ __('site.actions.whatsapp') }}</a></dd>
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.mail') }}</dt>
-                    <dd><a href="mailto:{{ config('hotel.email') }}">{{ config('hotel.email') }}</a></dd>
+                    <dd><x-email-link /></dd>
                 </div>
             </dl>
         </div>
@@ -135,10 +130,8 @@
                 @foreach (config('hotel.departments') as $department)
                     <div class="kv__row">
                         <dt>{{ __("contact.departments.{$department['key']}") }}</dt>
-                        <dd><a href="mailto:{{ $department['email'] }}">{{ $department['email'] }}</a></dd>
-                        <dd><a
-                                href="tel:{{ str_replace(' ', '', $department['phone']) }}">{{ $department['phone'] }}</a>
-                        </dd>
+                        <dd><x-email-link :email="$department['email']" /></dd>
+                        <dd><x-phone-link :phone="$department['phone']" /></dd>
                     </div>
                 @endforeach
             </dl>

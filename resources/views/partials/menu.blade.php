@@ -1,4 +1,4 @@
-{{-- --i is the link index, used by the CSS to stagger the links when the menu opens. --}}
+{{-- --i é a posição do link. O CSS usa-a para os mostrar um a um quando o menu abre. --}}
 <div class="site-menu" id="site-menu">
     <div class="site-menu__inner">
         <nav class="site-menu__nav" aria-label="{{ __('site.menu.label') }}">
@@ -15,13 +15,13 @@
         <div class="site-menu__info">
             <div>
                 <h2 class="site-menu__label">{{ __('contact.address') }}</h2>
-                <p>{{ config('hotel.short_name') }}<br>{!! implode('<br>', array_map('e', config('hotel.address'))) !!}</p>
+                <p>{{ config('hotel.short_name') }}<br><x-address /></p>
             </div>
             <div>
                 <h2 class="site-menu__label">{{ __('contact.details_title') }}</h2>
                 <p>
-                    <a href="tel:{{ str_replace(' ', '', config('hotel.phone')) }}">{{ config('hotel.phone') }}</a><br>
-                    <a href="mailto:{{ config('hotel.email') }}">{{ config('hotel.email') }}</a>
+                    <x-phone-link /><br>
+                    <x-email-link />
                 </p>
             </div>
             <div>

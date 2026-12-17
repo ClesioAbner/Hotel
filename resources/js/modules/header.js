@@ -1,6 +1,6 @@
 import { onScroll } from '../utils/motion';
 
-// The header turns white once the page is scrolled past 60px, as in the template.
+// O cabeçalho fica branco depois de rolar 60px, como no template.
 const SCROLL_THRESHOLD = 60;
 
 export function initHeader() {

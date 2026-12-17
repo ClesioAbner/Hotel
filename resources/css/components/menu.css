@@ -79,7 +79,7 @@ body.menu-open .site-menu {
     margin-top: 28px;
 }
 
-/* Links and button blur in one after another; --i is the link index set in the view. */
+/* Os links e o botão aparecem um a um; --i é a posição do link, definida na vista. */
 .site-menu__nav li,
 .site-menu__cta {
     opacity: 0;

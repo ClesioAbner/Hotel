@@ -1,3 +1,4 @@
+@use('App\Enums\EnquiryReason')
 <x-layouts.app :title="__('spaces.title')" og-image="images/heroes/spaces.jpg">
     <x-hero image="images/heroes/spaces.jpg" :title="__('spaces.title')" />
 
@@ -28,7 +29,7 @@
                         @if ($space['reason'])
                             <div>
                                 <a class="btn"
-                                    href="{{ route('contact', ['reason' => $space['reason']]) }}#contactform">{{ __('spaces.enquire') }}</a>
+                                    href="{{ $space['reason']->contactUrl() }}">{{ __('spaces.enquire') }}</a>
                             </div>
                         @endif
                     </div>
@@ -45,8 +46,7 @@
         <div class="banner__content">
             <h2 class="title-xl">{{ __('spaces.cta_title') }}</h2>
             <p>{{ __('spaces.cta_text') }}</p>
-            <a class="btn"
-                href="{{ route('contact', ['reason' => 'lagoon']) }}#contactform">{{ __('site.actions.plan_event') }}</a>
+            <a class="btn" href="{{ EnquiryReason::Lagoon->contactUrl() }}">{{ __('site.actions.plan_event') }}</a>
         </div>
     </section>
 </x-layouts.app>

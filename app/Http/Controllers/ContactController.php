@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EnquiryReason;
 use App\Http\Requests\ContactRequest;
 use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
@@ -12,27 +13,20 @@ class ContactController extends Controller
 {
     public function show(Request $request): View
     {
-        $reasons = config('hotel.enquiry_reasons');
+        $reasons = collect(EnquiryReason::cases());
 
         return view('pages.contact', [
             'reasons' => $reasons,
-            // ?reason=room preselects the dropdown (links such as "Book a room" use it).
-            'selectedReason' => in_array($request->query('reason'), $reasons, true) ? $request->query('reason') : null,
+            // Um link como /contact?reason=room abre o formulário com esse motivo escolhido.
+            'selectedReason' => $reasons->firstWhere('value', $request->query('reason'))?->value,
         ]);
     }
 
     public function store(ContactRequest $request): RedirectResponse
     {
-        // Honeypot: real visitors never fill the hidden "website" field.
-        if ($request->filled('website')) {
-            return to_route('contact')->with('contact_sent', true);
+        if (!$request->isSpam()) {
+            ContactMessage::create($request->validatedWithLocale());
         }
-
-        ContactMessage::create([
-            ...$request->safe()->except('website'),
-            // Lets the team reply in the guest's language.
-            'locale' => app()->getLocale(),
-        ]);
 
         return to_route('contact')->withFragment('contactform')->with('contact_sent', true);
     }

@@ -22,18 +22,22 @@ class PageController extends Controller
 
     public function spaces(): View
     {
-        return view('pages.spaces', [
-            'spaces' => config('hotel.spaces'),
-        ]);
+        return view('pages.spaces', ['spaces' => config('hotel.spaces')]);
     }
 
     public function privacy(): View
     {
-        return view('pages.legal', ['page' => 'privacy']);
+        return $this->legal('privacy');
     }
 
     public function terms(): View
     {
-        return view('pages.legal', ['page' => 'terms']);
+        return $this->legal('terms');
+    }
+
+    // As páginas legais partilham a mesma vista. Só mudam os textos, em lang/*/legal.php.
+    private function legal(string $page): View
+    {
+        return view('pages.legal', ['page' => $page]);
     }
 }

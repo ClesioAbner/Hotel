@@ -1,6 +1,6 @@
 import { onScroll, prefersReducedMotion } from '../utils/motion';
 
-// Values measured on the original template.
+// Valores medidos no template original.
 const CHAR_DELAY = 0.2;
 const CHAR_STAGGER = 0.05;
 const PARALLAX_SPEED = 0.2;
@@ -8,8 +8,8 @@ const PARALLAX_SPEED = 0.2;
 const escapeHtml = (text) =>
     text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
 
-// Splits [data-split] titles into letters that blur in one after another.
-// Words stay unbreakable and screen readers get the plain text.
+// Separa os títulos [data-split] em letras, que aparecem uma a uma a sair de um desfoque.
+// As palavras nunca se partem e os leitores de ecrã recebem o texto normal.
 export function initHeroTitle() {
     if (prefersReducedMotion) return;
 
@@ -29,7 +29,7 @@ export function initHeroTitle() {
     });
 }
 
-// Moves the hero image and title down at a fraction of the scroll speed.
+// Move a imagem e o título do banner mais devagar do que a página.
 export function initHeroParallax() {
     const hero = document.querySelector('.hero');
     if (!hero || prefersReducedMotion) return;

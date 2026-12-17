@@ -1,6 +1,6 @@
 <?php
 
-// Shared interface text: header, menu, footer, buttons, labels.
+// Texto comum da interface: cabeçalho, menu, rodapé, botões, rótulos.
 return [
     'slogan' => 'Your Space, Your Comfort',
     'description' =>

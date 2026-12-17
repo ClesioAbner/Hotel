@@ -3,8 +3,6 @@
 @php
     $pageTitle = ($title ? $title . ' | ' : '') . config('hotel.short_name');
     $locale = Locales::current();
-    // x-default: the same page without a language prefix; it redirects to the visitor's language.
-    $unprefixed = preg_replace('#^' . preg_quote(app()->getLocale(), '#') . '(/|$)#', '', request()->path());
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale['hreflang'] }}">
@@ -18,7 +16,7 @@
     @foreach (Locales::all() as $code => $alt)
         <link rel="alternate" hreflang="{{ $alt['hreflang'] }}" href="{{ Locales::switchUrl($code, withQuery: false) }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ url($unprefixed) }}">
+    <link rel="alternate" hreflang="x-default" href="{{ Locales::unprefixedUrl() }}">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $pageTitle }}">

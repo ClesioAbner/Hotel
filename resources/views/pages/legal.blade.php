@@ -1,5 +1,5 @@
 @php
-    // $page is "privacy" or "terms"; the texts are in lang/*/legal.php.
+    // $page é "privacy" ou "terms". Os textos estão em lang/*/legal.php.
     $email = config('hotel.email');
     $mailLink = '<a href="mailto:' . e($email) . '">' . e($email) . '</a>';
     $title = __("legal.$page.title");

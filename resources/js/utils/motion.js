@@ -1,6 +1,6 @@
 export const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Runs the callback at most once per frame while the page scrolls, and once right away.
+// Executa a função uma vez logo no início e, ao rolar, no máximo uma vez por imagem do ecrã.
 export function onScroll(callback) {
     let queued = false;
 

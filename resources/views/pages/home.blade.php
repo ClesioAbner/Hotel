@@ -1,4 +1,3 @@
-@use('App\Support\Price')
 <x-layouts.app :title="__('home.title')">
     <x-hero image="images/heroes/home.jpg" :title="__('home.hero')" full />
 
@@ -69,7 +68,7 @@
                         <div class="card__body">
                             <h3 class="offer-card__title">{{ $room->name }}</h3>
                             <p class="offer-card__subtitle">{{ $room->tagline }}</p>
-                            <p class="offer-card__price">{{ Price::from($room->price_from) }}</p>
+                            <p class="offer-card__price">{{ $room->priceLabel() }}</p>
                             <div class="card__actions">
                                 <a class="btn"
                                     href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span

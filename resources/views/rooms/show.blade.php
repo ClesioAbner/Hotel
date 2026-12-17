@@ -1,12 +1,6 @@
-@use('App\Support\Price')
+@use('App\Enums\EnquiryReason')
 @php
-    // Facts and amenities appear only once the hotel has confirmed them (database/data/rooms.php).
-    $facts = array_filter([
-        'user' => $room->guests,
-        'area' => $room->size,
-        'view' => $room->view,
-        'bed' => $room->bed,
-    ]);
+    // Ícone de cada comodidade. As comodidades de cada quarto estão em database/data/rooms.php.
     $amenityIcons = [
         'air_conditioning' => 'wind',
         'tv' => 'sparkle',
@@ -19,9 +13,8 @@
 @endphp
 <x-layouts.app :title="$room->name" :description="$room->tagline" :og-image="$room->image">
     <x-hero :image="$room->image" :title="$room->name">
-        <a class="btn"
-            href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_now') }}</a>
-        <p class="hero__price">{{ Price::from($room->price_from) }}</p>
+        <a class="btn" href="{{ EnquiryReason::Room->contactUrl() }}">{{ __('site.actions.book_now') }}</a>
+        <p class="hero__price">{{ $room->priceLabel() }}</p>
     </x-hero>
 
     <section class="section">
@@ -34,10 +27,10 @@
         </div>
     </section>
 
-    @if ($facts)
+    @if ($room->facts())
         <section class="facts-band" aria-label="{{ __('rooms.facts') }}">
             <ul class="container facts-band__list">
-                @foreach ($facts as $icon => $value)
+                @foreach ($room->facts() as $icon => $value)
                     <li><x-icon :name="$icon" /> {{ $value }}</li>
                 @endforeach
             </ul>

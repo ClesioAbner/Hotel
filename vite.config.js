@@ -8,14 +8,14 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                // Headings — exposed as var(--font-serif)
+                // Títulos: var(--font-serif) no CSS.
                 bunny('Cormorant Garamond', {
                     alias: 'serif',
                     variable: '--font-serif',
                     weights: [400, 500],
                     fallbacks: ['Georgia', 'serif'],
                 }),
-                // Body text — exposed as var(--font-sans)
+                // Texto corrido: var(--font-sans) no CSS.
                 bunny('Jost', {
                     alias: 'sans',
                     variable: '--font-sans',

@@ -1,4 +1,4 @@
-/* Fonts (--font-serif, --font-sans) are injected by the Vite fonts plugin, see vite.config.js. */
+/* As fontes (--font-serif, --font-sans) são definidas em vite.config.js. */
 :root {
     --gold: #c19b59;
     --gold-dark: #a8854a;

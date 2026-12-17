@@ -2,12 +2,14 @@
 
 namespace App\Models\Concerns;
 
-// Translatable attributes stored as JSON: {"pt": "…", "en": "…", "es": "…", "fr": "…"}.
-// Reading $model->name returns the current language, then the fallback language,
-// then the first value available. translations('name') returns every language.
-// Models list the attributes in: protected array $translatable = ['name', …];
+use Illuminate\Support\Arr;
+
+// Campos traduzidos, guardados em JSON: {"pt": "…", "en": "…", "es": "…", "fr": "…"}.
+// $room->name devolve o texto no idioma da página.
+// O modelo indica quais são em: protected array $translatable = ['name', …];
 trait HasTranslations
 {
+    // O Laravel chama este método sozinho ao criar o modelo.
     public function initializeHasTranslations(): void
     {
         $this->mergeCasts(array_fill_keys($this->translatable, 'array'));
@@ -17,22 +19,20 @@ trait HasTranslations
     {
         $value = parent::getAttribute($key);
 
-        if (in_array($key, $this->translatable, true) && is_array($value)) {
-            return $this->pickTranslation($value);
-        }
-
-        return $value;
+        return is_array($value) && in_array($key, $this->translatable, true) ? $this->pickTranslation($value) : $value;
     }
 
-    /** @return array<string, mixed> */
+    // O campo em todos os idiomas.
+    /** @return array<string, string> */
     public function translations(string $key): array
     {
         return (array) parent::getAttribute($key);
     }
 
-    private function pickTranslation(array $values): mixed
+    // Idioma da página, depois o de reserva e, por fim, o primeiro que existir.
+    /** @param array<string, string> $values */
+    private function pickTranslation(array $values): ?string
     {
-        return $values[app()->getLocale()] ??
-            ($values[config('app.fallback_locale')] ?? (count($values) ? reset($values) : null));
+        return $values[app()->getLocale()] ?? ($values[config('app.fallback_locale')] ?? Arr::first($values));
     }
 }

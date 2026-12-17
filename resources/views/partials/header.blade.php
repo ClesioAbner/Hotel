@@ -1,7 +1,8 @@
+@use('App\Enums\EnquiryReason')
 <header class="site-header" data-header>
     <div class="site-header__inner">
         <a class="btn btn--outline-light site-header__book"
-            href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_room') }}</a>
+            href="{{ EnquiryReason::Room->contactUrl() }}">{{ __('site.actions.book_room') }}</a>
         <x-logo class="site-header__logo" />
         <div class="site-header__actions">
             <x-language-switcher />

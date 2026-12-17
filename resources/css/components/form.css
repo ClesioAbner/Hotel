@@ -52,7 +52,7 @@ select.input {
     background-position: right 12px center;
 }
 
-/* Honeypot field: hidden from people, still filled in by spam bots. */
+/* Campo contra robôs: as pessoas não o veem, mas os robôs preenchem-no. */
 .hp {
     position: absolute;
     left: -9999px;

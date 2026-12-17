@@ -1,20 +1,24 @@
 <?php
 
-// Hotel facts and page structure (contacts, images, order).
-// Texts live in lang/{pt,en,es,fr}/ and rooms in database/data/rooms.php.
-// Source: https://hotelreina.co.mz and the hotel's listing on welela.co.mz.
-// Add facts here only once the hotel publishes them (check-in times, capacities…).
+use App\Enums\EnquiryReason;
+
+// Factos do hotel e estrutura das páginas (contactos, imagens, ordem).
+// Os textos estão em lang/{pt,en,es,fr}/ e os quartos em database/data/rooms.php.
+// Fontes: https://hotelreina.co.mz e a ficha do hotel em welela.co.mz.
+// Acrescentar aqui apenas factos que o hotel já tenha publicado.
+
+$email = 'reservas@hotelreina.co.mz';
+$phone = '+258 87 450 4466';
 
 return [
     'name' => 'HOTEL REINA',
     'short_name' => 'Hotel Reina',
     'stars' => 3,
-    'experience_years' => 11, // "11 Anos de Experiência" on hotelreina.co.mz
+    'experience_years' => 11, // "11 Anos de Experiência", em hotelreina.co.mz
     'currency' => 'MT',
 
-    'email' => 'reservas@hotelreina.co.mz',
-    'phone' => '+258 87 450 4466',
-    'whatsapp' => '258874504466',
+    'email' => $email,
+    'phone' => $phone,
     'city' => 'Kumbeza, Marracuene, Moçambique',
     'address' => ['Av. de Moçambique n.º 1718, Kumbeza', 'Marracuene, Moçambique'],
     'map_url' =>
@@ -26,7 +30,7 @@ return [
         'WhatsApp' => 'https://wa.me/258874504466',
     ],
 
-    // Main navigation: route name => label key in lang/*/site.php (site.nav.*)
+    // Menu principal: nome da rota => chave do texto em lang/*/site.php (nav.*).
     'navigation' => [
         'home' => 'home',
         'about' => 'about',
@@ -35,20 +39,17 @@ return [
         'contact' => 'contact',
     ],
 
-    // Contact form "reason" values; labels in lang/*/contact.php (contact.reasons.*)
-    'enquiry_reasons' => ['general', 'room', 'lagoon', 'events'],
+    // O site oficial publica um único contacto para tudo.
+    // key: chave do nome em lang/*/contact.php (departments.*).
+    'departments' => [['key' => 'reservations', 'email' => $email, 'phone' => $phone]],
 
-    // The official site publishes a single contact for everything.
-    // The name is a key in lang/*/contact.php (contact.departments.*).
-    'departments' => [['key' => 'reservations', 'email' => 'reservas@hotelreina.co.mz', 'phone' => '+258 87 450 4466']],
-
-    // Spaces & events page (and the home page carousel), in this order.
-    // key => image + contact-form reason for its button (null = no button).
-    // Texts in lang/*/spaces.php (spaces.items.<key>).
+    // Espaços, pela ordem em que aparecem na página própria e no carrossel do início.
+    // Os textos estão em lang/*/spaces.php (items.<chave>).
+    // reason: motivo já escolhido no formulário de contacto (null = sem botão).
     'spaces' => [
-        'lagoon' => ['image' => 'images/spaces/lagoon.jpg', 'reason' => 'lagoon'],
-        'garden' => ['image' => 'images/spaces/garden.jpg', 'reason' => 'events'],
-        'halls' => ['image' => 'images/spaces/halls.jpg', 'reason' => 'events'],
+        'lagoon' => ['image' => 'images/spaces/lagoon.jpg', 'reason' => EnquiryReason::Lagoon],
+        'garden' => ['image' => 'images/spaces/garden.jpg', 'reason' => EnquiryReason::Events],
+        'halls' => ['image' => 'images/spaces/halls.jpg', 'reason' => EnquiryReason::Events],
         'pool' => ['image' => 'images/spaces/pool.jpg', 'reason' => null],
     ],
 ];

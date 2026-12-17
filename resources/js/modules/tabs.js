@@ -1,5 +1,5 @@
-// Accessible tabs (ARIA tablist with arrow-key navigation).
-// Without JavaScript every panel stays visible.
+// Separadores acessíveis, que também se percorrem com as setas do teclado.
+// Sem JavaScript, todos os painéis ficam visíveis.
 export function initTabs() {
     document.querySelectorAll('[data-tabs]').forEach((root) => {
         const tabs = [...root.querySelectorAll('[role="tab"]')];
@@ -37,7 +37,7 @@ export function initTabs() {
 
 function replayEnterAnimation(panel) {
     panel.classList.remove('is-entering');
-    // Reading layout forces a reflow, so the animation starts again from the beginning.
+    // Ler uma medida obriga o navegador a redesenhar, e a animação recomeça do início.
     void panel.offsetWidth;
     panel.classList.add('is-entering');
 }

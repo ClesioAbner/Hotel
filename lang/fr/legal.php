@@ -1,6 +1,6 @@
 <?php
 
-// Politique de confidentialité et conditions. « :email » est remplacé par un lien mailto.
+// Política de privacidade e termos. ":email" é substituído por um link mailto.
 return [
     'privacy' => [
         'title' => 'Politique de confidentialité',

@@ -1,4 +1,4 @@
-// Horizontal scroll-snap carousel with previous/next buttons.
+// Carrossel horizontal com botões de anterior e seguinte.
 export function initCarousels() {
     document.querySelectorAll('[data-carousel]').forEach((root) => {
         const track = root.querySelector('[data-carousel-track]');
@@ -12,7 +12,7 @@ export function initCarousels() {
             return slide ? slide.getBoundingClientRect().width + gap : track.clientWidth;
         };
 
-        // A 2px tolerance absorbs sub-pixel rounding at both ends.
+        // 2px de folga, porque a posição nem sempre é um número inteiro de píxeis.
         const updateButtons = () => {
             const end = track.scrollWidth - track.clientWidth - 2;
             if (prev) prev.disabled = track.scrollLeft <= 2;

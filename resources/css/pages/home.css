@@ -91,7 +91,7 @@
     }
 }
 
-/* Touch screens have no hover: show the text, as the template does on mobile. */
+/* Num ecrã tátil não há rato: o texto fica sempre visível, como no template. */
 @media (hover: none) {
     .venue-tile::after,
     .venue-tile__body {
