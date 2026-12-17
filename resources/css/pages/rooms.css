@@ -1,14 +1,51 @@
-.price-note { color: var(--brown); font-size: 14px; }
+.price-note {
+    color: var(--brown);
+    font-size: 14px;
+}
 
-.facts { display: grid; gap: 6px; font-size: 14px; margin-top: 8px; }
-.facts li { display: flex; align-items: center; gap: 10px; }
-.facts svg { width: 16px; height: 16px; flex: none; }
+.facts {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.facts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.facts svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
 
-.facts-band { background: var(--brown); color: var(--white); }
-.facts-band__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; padding-block: 50px; text-align: center; font-size: 15px; }
-.facts-band__list li { display: grid; justify-items: center; gap: 18px; align-content: start; }
-.facts-band__list svg { width: 48px; height: 48px; stroke-width: 1.2; }
+.facts-band {
+    background: var(--brown);
+    color: var(--white);
+}
+.facts-band__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-block: 50px;
+    text-align: center;
+    font-size: 15px;
+}
+.facts-band__list li {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    align-content: start;
+}
+.facts-band__list svg {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.2;
+}
 
 @media (max-width: 809.98px) {
-    .facts-band__list { grid-template-columns: repeat(2, 1fr); }
+    .facts-band__list {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }

@@ -25,7 +25,8 @@
             </ul>
         @endif
         <div class="card__actions">
-            <a class="btn" href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span class="visually-hidden">: {{ $room->name }}</span></a>
+            <a class="btn" href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span
+                    class="visually-hidden">: {{ $room->name }}</span></a>
         </div>
     </div>
 </article>

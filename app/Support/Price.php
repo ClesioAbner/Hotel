@@ -14,7 +14,7 @@ class Price
             $separator = "\u{202F}";
         }
 
-        return number_format($amount, 0, '', $separator)."\u{00A0}".config('hotel.currency');
+        return number_format($amount, 0, '', $separator) . "\u{00A0}" . config('hotel.currency');
     }
 
     public static function from(?int $amount): string

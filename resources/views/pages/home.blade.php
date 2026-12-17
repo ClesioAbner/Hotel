@@ -47,8 +47,10 @@
                     @endforeach
                 </div>
                 <div class="carousel__controls">
-                    <button class="square-btn" type="button" data-carousel-prev aria-label="{{ __('site.carousel.previous') }}"><x-icon name="chevron-left" /></button>
-                    <button class="square-btn" type="button" data-carousel-next aria-label="{{ __('site.carousel.next') }}"><x-icon name="chevron-right" /></button>
+                    <button class="square-btn" type="button" data-carousel-prev
+                        aria-label="{{ __('site.carousel.previous') }}"><x-icon name="chevron-left" /></button>
+                    <button class="square-btn" type="button" data-carousel-next
+                        aria-label="{{ __('site.carousel.next') }}"><x-icon name="chevron-right" /></button>
                 </div>
             </div>
         </div>
@@ -60,7 +62,8 @@
             <div class="grid grid--3">
                 @foreach ($rooms as $room)
                     <article class="card offer-card">
-                        <a class="card__media" href="{{ route('rooms.show', $room) }}" tabindex="-1" aria-hidden="true">
+                        <a class="card__media" href="{{ route('rooms.show', $room) }}" tabindex="-1"
+                            aria-hidden="true">
                             <img src="{{ asset($room->image) }}" alt="" loading="lazy">
                         </a>
                         <div class="card__body">
@@ -68,7 +71,9 @@
                             <p class="offer-card__subtitle">{{ $room->tagline }}</p>
                             <p class="offer-card__price">{{ Price::from($room->price_from) }}</p>
                             <div class="card__actions">
-                                <a class="btn" href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span class="visually-hidden">: {{ $room->name }}</span></a>
+                                <a class="btn"
+                                    href="{{ route('rooms.show', $room) }}">{{ __('site.actions.view_details') }}<span
+                                        class="visually-hidden">: {{ $room->name }}</span></a>
                             </div>
                         </div>
                     </article>

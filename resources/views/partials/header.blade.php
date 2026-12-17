@@ -1,11 +1,13 @@
 <header class="site-header" data-header>
     <div class="site-header__inner">
-        <a class="btn btn--outline-light site-header__book" href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_room') }}</a>
+        <a class="btn btn--outline-light site-header__book"
+            href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_room') }}</a>
         <x-logo class="site-header__logo" />
         <div class="site-header__actions">
             <x-language-switcher />
             <button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-menu" aria-expanded="false"
-                    aria-label="{{ __('site.menu.open') }}" data-label-open="{{ __('site.menu.open') }}" data-label-close="{{ __('site.menu.close') }}">
+                aria-label="{{ __('site.menu.open') }}" data-label-open="{{ __('site.menu.open') }}"
+                data-label-close="{{ __('site.menu.close') }}">
                 <span></span><span></span>
             </button>
         </div>

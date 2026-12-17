@@ -13,11 +13,14 @@ class HotelSeeder extends Seeder
         $rooms = require database_path('data/rooms.php');
 
         foreach ($rooms as $i => $room) {
-            Room::updateOrCreate(['slug' => $room['slug']], $room + [
-                'image' => "images/rooms/{$room['slug']}.jpg",
-                'gallery' => array_map(fn (int $n) => "images/rooms/{$room['slug']}-{$n}.jpg", [1, 2, 3]),
-                'sort_order' => $i,
-            ]);
+            Room::updateOrCreate(
+                ['slug' => $room['slug']],
+                $room + [
+                    'image' => "images/rooms/{$room['slug']}.jpg",
+                    'gallery' => array_map(fn(int $n) => "images/rooms/{$room['slug']}-{$n}.jpg", [1, 2, 3]),
+                    'sort_order' => $i,
+                ],
+            );
         }
 
         // Rooms removed from the data file are removed from the site too.

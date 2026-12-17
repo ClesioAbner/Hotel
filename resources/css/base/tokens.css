@@ -18,15 +18,22 @@
     --section: 150px;
     --header-h: 76px;
 
-    --ease: cubic-bezier(.22, .61, .36, 1);
-    --ease-out: cubic-bezier(.2, .65, .3, 1);
-    --ease-fade: cubic-bezier(.44, 0, .56, 1);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
+    --ease-fade: cubic-bezier(0.44, 0, 0.56, 1);
 }
 
 @media (max-width: 1099.98px) {
-    :root { --gutter: 32px; --section: 110px; }
+    :root {
+        --gutter: 32px;
+        --section: 110px;
+    }
 }
 
 @media (max-width: 809.98px) {
-    :root { --gutter: 20px; --section: 80px; --header-h: 64px; }
+    :root {
+        --gutter: 20px;
+        --section: 80px;
+        --header-h: 64px;
+    }
 }

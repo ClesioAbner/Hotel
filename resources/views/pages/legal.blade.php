@@ -1,7 +1,7 @@
 @php
     // $page is "privacy" or "terms"; the texts are in lang/*/legal.php.
     $email = config('hotel.email');
-    $mailLink = '<a href="mailto:'.e($email).'">'.e($email).'</a>';
+    $mailLink = '<a href="mailto:' . e($email) . '">' . e($email) . '</a>';
     $title = __("legal.$page.title");
 @endphp
 <x-layouts.app :title="$title">

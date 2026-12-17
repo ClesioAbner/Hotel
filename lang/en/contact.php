@@ -4,7 +4,8 @@ return [
     'title' => 'Contact',
     'intro_title' => 'Get in touch.',
     'intro_lead' => 'Reservations, events or any other question — we are here to help.',
-    'intro_text' => 'Contact us by phone, WhatsApp or email, or fill in the form below. Our reception is open Monday to Sunday, from 8:00 am to 5:00 pm.',
+    'intro_text' =>
+        'Contact us by phone, WhatsApp or email, or fill in the form below. Our reception is open Monday to Sunday, from 8:00 am to 5:00 pm.',
     'form_title' => 'How can we help?',
     'sent' => 'Thank you — your message has been received. Our team will reply as soon as possible.',
 

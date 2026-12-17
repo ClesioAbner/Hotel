@@ -5,7 +5,7 @@
     // Each link opens the same page in the other language.
     $locales = Locales::all();
     $current = app()->getLocale();
-    $flag = fn (array $locale) => asset('images/flags/'.$locale['flag'].'.svg');
+    $flag = fn(array $locale) => asset('images/flags/' . $locale['flag'] . '.svg');
 @endphp
 
 @if ($variant === 'inline')
@@ -13,7 +13,8 @@
         <ul>
             @foreach ($locales as $code => $locale)
                 <li>
-                    <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $locale['hreflang'] }}" lang="{{ $code }}" @if ($code === $current) aria-current="true" @endif>
+                    <a href="{{ Locales::switchUrl($code) }}" hreflang="{{ $locale['hreflang'] }}"
+                        lang="{{ $code }}" @if ($code === $current) aria-current="true" @endif>
                         <img src="{{ $flag($locale) }}" alt="" width="22" height="16">
                         <span>{{ strtoupper($code) }}</span>
                     </a>
@@ -31,8 +32,11 @@
         <ul class="lang__list">
             @foreach ($locales as $code => $locale)
                 <li>
-                    <a class="lang__option" href="{{ Locales::switchUrl($code) }}" hreflang="{{ $locale['hreflang'] }}" lang="{{ $code }}" @if ($code === $current) aria-current="true" @endif>
-                        <img class="lang__flag" src="{{ $flag($locale) }}" alt="" width="22" height="16">
+                    <a class="lang__option" href="{{ Locales::switchUrl($code) }}"
+                        hreflang="{{ $locale['hreflang'] }}" lang="{{ $code }}"
+                        @if ($code === $current) aria-current="true" @endif>
+                        <img class="lang__flag" src="{{ $flag($locale) }}" alt="" width="22"
+                            height="16">
                         <span class="lang__name">{{ $locale['name'] }}</span>
                         <span class="lang__short" aria-hidden="true">{{ strtoupper($code) }}</span>
                     </a>

@@ -1,3 +1,14 @@
-.portrait img { width: 100%; aspect-ratio: 650 / 615; object-fit: cover; object-position: center 20%; }
-.portrait figcaption { margin-top: 16px; font-size: 15px; }
-.portrait figcaption b { display: block; font-weight: 600; }
+.portrait img {
+    width: 100%;
+    aspect-ratio: 650 / 615;
+    object-fit: cover;
+    object-position: center 20%;
+}
+.portrait figcaption {
+    margin-top: 16px;
+    font-size: 15px;
+}
+.portrait figcaption b {
+    display: block;
+    font-weight: 600;
+}

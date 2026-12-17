@@ -18,7 +18,7 @@ class SetLocale
         $route = $request->route();
         $locale = $route->parameter('locale');
 
-        if (! Locales::isSupported($locale)) {
+        if (!Locales::isSupported($locale)) {
             abort(404);
         }
 

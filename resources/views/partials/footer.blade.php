@@ -32,19 +32,28 @@
                         @csrf
                         <div class="field @error('name', 'newsletter') field--error @enderror">
                             <label for="nl-name">{{ __('site.footer.name') }}</label>
-                            <input class="input" id="nl-name" name="name" type="text" placeholder="{{ __('site.footer.name_placeholder') }}" value="{{ old('name') }}" autocomplete="name" required>
-                            @error('name', 'newsletter') <span class="field__error">{{ $message }}</span> @enderror
+                            <input class="input" id="nl-name" name="name" type="text"
+                                placeholder="{{ __('site.footer.name_placeholder') }}" value="{{ old('name') }}"
+                                autocomplete="name" required>
+                            @error('name', 'newsletter')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="field @error('email', 'newsletter') field--error @enderror">
                             <label for="nl-email">{{ __('site.footer.email') }}</label>
-                            <input class="input" id="nl-email" name="email" type="email" placeholder="{{ __('site.footer.email_placeholder') }}" value="{{ old('email') }}" autocomplete="email" required>
-                            @error('email', 'newsletter') <span class="field__error">{{ $message }}</span> @enderror
+                            <input class="input" id="nl-email" name="email" type="email"
+                                placeholder="{{ __('site.footer.email_placeholder') }}" value="{{ old('email') }}"
+                                autocomplete="email" required>
+                            @error('email', 'newsletter')
+                                <span class="field__error">{{ $message }}</span>
+                            @enderror
                         </div>
                         <div class="hp" aria-hidden="true">
                             <label for="nl-website">Website</label>
                             <input id="nl-website" name="website" type="text" tabindex="-1" autocomplete="off">
                         </div>
-                        <button class="btn btn--outline-white btn--block" type="submit">{{ __('site.actions.submit') }}</button>
+                        <button class="btn btn--outline-white btn--block"
+                            type="submit">{{ __('site.actions.submit') }}</button>
                     </form>
                 @endif
             </div>

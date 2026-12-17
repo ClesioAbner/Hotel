@@ -1,36 +1,101 @@
 /* --progress (0–1) fills the gold line as the page scrolls, see resources/js/modules/timeline.js. */
-.timeline { position: relative; display: grid; gap: 30px; --progress: 0; }
-.timeline::before, .timeline::after {
-    content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 100%;
-    translate: -50% 0; background: var(--line);
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 30px;
+    --progress: 0;
 }
-.timeline::after { background: var(--gold); height: calc(var(--progress) * 100%); }
+.timeline::before,
+.timeline::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    translate: -50% 0;
+    background: var(--line);
+}
+.timeline::after {
+    background: var(--gold);
+    height: calc(var(--progress) * 100%);
+}
 
-.timeline__item { position: relative; display: grid; grid-template-columns: 1fr 80px 1fr; align-items: start; }
+.timeline__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: start;
+}
 .timeline__dot {
-    grid-column: 2; justify-self: center; position: relative; z-index: 1;
-    width: 13px; height: 13px; margin-top: 10px; border-radius: 50%;
-    background: var(--white); border: 1px solid var(--gold);
-    transition: background .2s;
+    grid-column: 2;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 13px;
+    height: 13px;
+    margin-top: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--gold);
+    transition: background 0.2s;
 }
 .timeline__card {
-    grid-row: 1; display: grid; gap: 10px; max-width: 520px;
-    opacity: 0; transform: translateY(32px);
-    transition: opacity .45s var(--ease-fade), transform .45s var(--ease-fade);
+    grid-row: 1;
+    display: grid;
+    gap: 10px;
+    max-width: 520px;
+    opacity: 0;
+    transform: translateY(32px);
+    transition:
+        opacity 0.45s var(--ease-fade),
+        transform 0.45s var(--ease-fade);
 }
-.timeline__item:nth-child(odd) .timeline__card { grid-column: 3; }
-.timeline__item:nth-child(even) .timeline__card { grid-column: 1; justify-self: end; text-align: right; }
-.timeline__item.is-visible .timeline__dot { background: var(--gold); }
-.timeline__item.is-visible .timeline__card { opacity: 1; transform: none; }
-.timeline__year { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--gold); letter-spacing: .08em; }
+.timeline__item:nth-child(odd) .timeline__card {
+    grid-column: 3;
+}
+.timeline__item:nth-child(even) .timeline__card {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+}
+.timeline__item.is-visible .timeline__dot {
+    background: var(--gold);
+}
+.timeline__item.is-visible .timeline__card {
+    opacity: 1;
+    transform: none;
+}
+.timeline__year {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+}
 
 @media (max-width: 809.98px) {
-    .timeline::before, .timeline::after { left: 6px; }
-    .timeline__item { grid-template-columns: 13px 1fr; gap: 20px; }
-    .timeline__dot { grid-column: 1; }
-    .timeline__item:nth-child(n) .timeline__card { grid-column: 2; justify-self: start; text-align: left; }
+    .timeline::before,
+    .timeline::after {
+        left: 6px;
+    }
+    .timeline__item {
+        grid-template-columns: 13px 1fr;
+        gap: 20px;
+    }
+    .timeline__dot {
+        grid-column: 1;
+    }
+    .timeline__item:nth-child(n) .timeline__card {
+        grid-column: 2;
+        justify-self: start;
+        text-align: left;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .timeline__card { opacity: 1; transform: none; }
+    .timeline__card {
+        opacity: 1;
+        transform: none;
+    }
 }

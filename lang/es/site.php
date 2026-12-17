@@ -3,7 +3,8 @@
 // Texto común de la interfaz: cabecera, menú, pie, botones, etiquetas.
 return [
     'slogan' => 'Tu Espacio, Tu Confort',
-    'description' => 'Hotel Reina — hotel de 3 estrellas en la Av. de Moçambique, en Kumbeza, Marracuene. Habitaciones cómodas, piscina, laguna y espacios para eventos.',
+    'description' =>
+        'Hotel Reina — hotel de 3 estrellas en la Av. de Moçambique, en Kumbeza, Marracuene. Habitaciones cómodas, piscina, laguna y espacios para eventos.',
     'skip' => 'Saltar al contenido',
 
     'nav' => [

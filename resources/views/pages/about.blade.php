@@ -15,7 +15,8 @@
                 <img src="{{ asset('images/about/lobby-staff.jpg') }}" alt="" loading="lazy">
                 <figcaption>
                     <b>{{ str_repeat('★', config('hotel.stars')) }} {{ config('hotel.short_name') }}</b>
-                    {{ config('hotel.stars') }} {{ __('about.stats.stars') }} · {{ config('hotel.experience_years') }} {{ __('about.stats.years') }}
+                    {{ config('hotel.stars') }} {{ __('about.stats.stars') }} · {{ config('hotel.experience_years') }}
+                    {{ __('about.stats.years') }}
                 </figcaption>
             </figure>
         </div>

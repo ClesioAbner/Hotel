@@ -4,7 +4,8 @@ return [
     'title' => 'Contacto',
     'intro_title' => 'Fale connosco.',
     'intro_lead' => 'Reservas, eventos ou qualquer outra questão — estamos aqui para ajudar.',
-    'intro_text' => 'Contacte-nos por telefone, WhatsApp ou email, ou preencha o formulário abaixo. A nossa receção atende de segunda a domingo, das 8:00 às 17:00.',
+    'intro_text' =>
+        'Contacte-nos por telefone, WhatsApp ou email, ou preencha o formulário abaixo. A nossa receção atende de segunda a domingo, das 8:00 às 17:00.',
     'form_title' => 'Como podemos ajudar?',
     'sent' => 'Obrigado — recebemos a sua mensagem. A nossa equipa irá responder-lhe com a maior brevidade possível.',
 

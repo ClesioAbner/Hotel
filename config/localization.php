@@ -9,7 +9,6 @@
 // og: value of <meta property="og:locale">
 
 return [
-
     'locales' => [
         'pt' => ['name' => 'Português', 'flag' => 'mz', 'hreflang' => 'pt-MZ', 'og' => 'pt_MZ'],
         'en' => ['name' => 'English', 'flag' => 'gb', 'hreflang' => 'en-GB', 'og' => 'en_GB'],
@@ -20,5 +19,4 @@ return [
     // Cookie that remembers the visitor's last chosen language (1 year).
     'cookie' => 'locale',
     'cookie_minutes' => 60 * 24 * 365,
-
 ];

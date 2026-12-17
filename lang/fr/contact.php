@@ -4,7 +4,8 @@ return [
     'title' => 'Contact',
     'intro_title' => 'Contactez-nous.',
     'intro_lead' => 'Réservations, événements ou toute autre question — nous sommes là pour vous aider.',
-    'intro_text' => 'Contactez-nous par téléphone, WhatsApp ou e-mail, ou remplissez le formulaire ci-dessous. Notre réception est ouverte du lundi au dimanche, de 8 h à 17 h.',
+    'intro_text' =>
+        'Contactez-nous par téléphone, WhatsApp ou e-mail, ou remplissez le formulaire ci-dessous. Notre réception est ouverte du lundi au dimanche, de 8 h à 17 h.',
     'form_title' => 'Comment pouvons-nous vous aider ?',
     'sent' => 'Merci — votre message a bien été reçu. Notre équipe vous répondra dans les meilleurs délais.',
 

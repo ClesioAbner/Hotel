@@ -27,6 +27,6 @@ class ContactRequest extends FormRequest
 
     protected function getRedirectUrl(): string
     {
-        return parent::getRedirectUrl().'#contactform';
+        return parent::getRedirectUrl() . '#contactform';
     }
 }

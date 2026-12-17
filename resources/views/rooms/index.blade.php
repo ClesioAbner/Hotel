@@ -21,7 +21,8 @@
             </div>
 
             @foreach ($groups as $category => $group)
-                <div class="tabs__panel" role="tabpanel" id="panel-{{ $category }}" aria-labelledby="tab-{{ $category }}">
+                <div class="tabs__panel" role="tabpanel" id="panel-{{ $category }}"
+                    aria-labelledby="tab-{{ $category }}">
                     <div class="grid grid--2">
                         @foreach ($group as $room)
                             <x-room-card :room="$room" />

@@ -1,13 +1,14 @@
 @props(['title' => null, 'description' => null, 'ogImage' => null])
 @use('App\Support\Locales')
 @php
-    $pageTitle = ($title ? $title.' | ' : '').config('hotel.short_name');
+    $pageTitle = ($title ? $title . ' | ' : '') . config('hotel.short_name');
     $locale = Locales::current();
     // x-default: the same page without a language prefix; it redirects to the visitor's language.
-    $unprefixed = preg_replace('#^'.preg_quote(app()->getLocale(), '#').'(/|$)#', '', request()->path());
+    $unprefixed = preg_replace('#^' . preg_quote(app()->getLocale(), '#') . '(/|$)#', '', request()->path());
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $locale['hreflang'] }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,6 +36,7 @@
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body>
     <a class="visually-hidden" href="#main">{{ __('site.skip') }}</a>
 
@@ -47,4 +49,5 @@
 
     @include('partials.footer')
 </body>
+
 </html>

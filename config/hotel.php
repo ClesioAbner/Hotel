@@ -6,7 +6,6 @@
 // Add facts here only once the hotel publishes them (check-in times, capacities…).
 
 return [
-
     'name' => 'HOTEL REINA',
     'short_name' => 'Hotel Reina',
     'stars' => 3,
@@ -18,7 +17,8 @@ return [
     'whatsapp' => '258874504466',
     'city' => 'Kumbeza, Marracuene, Moçambique',
     'address' => ['Av. de Moçambique n.º 1718, Kumbeza', 'Marracuene, Moçambique'],
-    'map_url' => 'https://www.google.com/maps/search/?api=1&query=Hotel+Reina+Av.+de+Mo%C3%A7ambique+1718+Kumbeza+Marracuene',
+    'map_url' =>
+        'https://www.google.com/maps/search/?api=1&query=Hotel+Reina+Av.+de+Mo%C3%A7ambique+1718+Kumbeza+Marracuene',
 
     'socials' => [
         'Instagram' => 'https://www.instagram.com/hotel_reina/',
@@ -40,9 +40,7 @@ return [
 
     // The official site publishes a single contact for everything.
     // The name is a key in lang/*/contact.php (contact.departments.*).
-    'departments' => [
-        ['key' => 'reservations', 'email' => 'reservas@hotelreina.co.mz', 'phone' => '+258 87 450 4466'],
-    ],
+    'departments' => [['key' => 'reservations', 'email' => 'reservas@hotelreina.co.mz', 'phone' => '+258 87 450 4466']],
 
     // Spaces & events page (and the home page carousel), in this order.
     // key => image + contact-form reason for its button (null = no button).
@@ -53,5 +51,4 @@ return [
         'halls' => ['image' => 'images/spaces/halls.jpg', 'reason' => 'events'],
         'pool' => ['image' => 'images/spaces/pool.jpg', 'reason' => null],
     ],
-
 ];

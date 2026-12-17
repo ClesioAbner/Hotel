@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Validation Language Lines
@@ -201,5 +200,4 @@ return [
         'reason' => 'reason for enquiry',
         'message' => 'inquiry',
     ],
-
 ];

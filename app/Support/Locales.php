@@ -63,11 +63,11 @@ class Locales
     {
         $route = Route::current();
 
-        if ($route?->getName() && Route::has($route->getName()) && ! request()->isMethod('post')) {
+        if ($route?->getName() && Route::has($route->getName()) && !request()->isMethod('post')) {
             $query = $withQuery ? request()->query() : [];
 
-            return route($route->getName(), [...$route->parameters(), 'locale' => $locale])
-                .($query ? '?'.http_build_query($query) : '');
+            return route($route->getName(), [...$route->parameters(), 'locale' => $locale]) .
+                ($query ? '?' . http_build_query($query) : '');
         }
 
         return route('home', ['locale' => $locale]);

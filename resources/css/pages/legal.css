@@ -1,3 +1,13 @@
-.prose { max-width: 800px; margin-inline: auto; }
-.prose h2 { font-family: var(--sans); font-size: 18px; font-weight: 600; margin: 34px 0 10px; }
-.prose h2:first-child { margin-top: 0; }
+.prose {
+    max-width: 800px;
+    margin-inline: auto;
+}
+.prose h2 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 34px 0 10px;
+}
+.prose h2:first-child {
+    margin-top: 0;
+}

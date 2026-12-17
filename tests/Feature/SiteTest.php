@@ -43,23 +43,42 @@ class SiteTest extends TestCase
 
     public function test_home_keeps_the_template_layout_with_hotel_reina_content(): void
     {
-        $this->get('/pt')->assertOk()->assertSeeInOrder([
-            'class="hero', // banner
-            'welcome__text', 'Estrategicamente localizado na Avenida de Moçambique', // about Hotel Reina
-            'welcome__side', 'welcome__logo', 'HOTEL REINA', // logo on top
-            'reservas@hotelreina.co.mz', '+258 87 450 4466', 'Kumbeza, Marracuene, Moçambique', // then contacts
-            'class="banner', 'Ver todos os quartos', // rooms banner
-            'data-carousel', 'Momentos Únicos na Lagoa', // spaces carousel
-            'offer-card', 'Quarto Superior', // three centred cards
-        ], false);
+        $this->get('/pt')
+            ->assertOk()
+            ->assertSeeInOrder(
+                [
+                    'class="hero', // banner
+                    'welcome__text',
+                    'Estrategicamente localizado na Avenida de Moçambique', // about Hotel Reina
+                    'welcome__side',
+                    'welcome__logo',
+                    'HOTEL REINA', // logo on top
+                    'reservas@hotelreina.co.mz',
+                    '+258 87 450 4466',
+                    'Kumbeza, Marracuene, Moçambique', // then contacts
+                    'class="banner',
+                    'Ver todos os quartos', // rooms banner
+                    'data-carousel',
+                    'Momentos Únicos na Lagoa', // spaces carousel
+                    'offer-card',
+                    'Quarto Superior', // three centred cards
+                ],
+                false,
+            );
     }
 
     public function test_site_shows_only_hotel_reina_content(): void
     {
-        foreach (['/pt', '/pt/about-us', '/pt/rooms', '/pt/spaces-events', '/en', '/en/rooms/executive-lounge'] as $url) {
+        foreach (
+            ['/pt', '/pt/about-us', '/pt/rooms', '/pt/spaces-events', '/en', '/en/rooms/executive-lounge']
+            as $url
+        ) {
             $response = $this->get($url)->assertOk();
 
-            foreach (['Léman', 'Genebra', 'Geneva', 'Alpes', 'Alps', 'CHF', '1923', 'Beaumont', 'Aurélion', 'sommelier'] as $template) {
+            foreach (
+                ['Léman', 'Genebra', 'Geneva', 'Alpes', 'Alps', 'CHF', '1923', 'Beaumont', 'Aurélion', 'sommelier']
+                as $template
+            ) {
                 $response->assertDontSee($template);
             }
         }
@@ -67,8 +86,16 @@ class SiteTest extends TestCase
 
     public function test_room_prices_are_in_meticais(): void
     {
-        $this->get('/pt/rooms')->assertOk()
-            ->assertSeeInOrder(['Quarto Superior', $this->price('desde 4 000 MT'), 'Quarto Twin', $this->price('desde 5 000 MT'), 'Executivo Lounge', $this->price('desde 12 000 MT')]);
+        $this->get('/pt/rooms')
+            ->assertOk()
+            ->assertSeeInOrder([
+                'Quarto Superior',
+                $this->price('desde 4 000 MT'),
+                'Quarto Twin',
+                $this->price('desde 5 000 MT'),
+                'Executivo Lounge',
+                $this->price('desde 12 000 MT'),
+            ]);
 
         $this->get('/en/rooms')->assertOk()->assertSee($this->price('from 12,000 MT'));
     }
@@ -76,16 +103,29 @@ class SiteTest extends TestCase
     public function test_room_facts_appear_only_when_known(): void
     {
         $this->get('/pt/rooms/twin-room')->assertOk()->assertSee('2 camas individuais')->assertSee('facts-band', false);
-        $this->get('/pt/rooms/superior-room')->assertOk()->assertDontSee('facts-band', false)->assertDontSee('Comodidades');
+        $this->get('/pt/rooms/superior-room')
+            ->assertOk()
+            ->assertDontSee('facts-band', false)
+            ->assertDontSee('Comodidades');
     }
 
     public function test_rooms_page_keeps_the_template_tabs(): void
     {
-        $this->get('/pt/rooms')->assertOk()->assertSeeInOrder([
-            'role="tablist"', '>Quartos</button>', '>Executivo</button>',
-            'id="panel-room"', 'Quarto Superior', 'Quarto Twin',
-            'id="panel-executive"', 'Executivo Lounge',
-        ], false);
+        $this->get('/pt/rooms')
+            ->assertOk()
+            ->assertSeeInOrder(
+                [
+                    'role="tablist"',
+                    '>Quartos</button>',
+                    '>Executivo</button>',
+                    'id="panel-room"',
+                    'Quarto Superior',
+                    'Quarto Twin',
+                    'id="panel-executive"',
+                    'Executivo Lounge',
+                ],
+                false,
+            );
         $this->get('/en/rooms')->assertOk()->assertSee('>Executive</button>', false);
     }
 
@@ -110,14 +150,14 @@ class SiteTest extends TestCase
 
     public function test_contact_form_validates_in_the_page_language(): void
     {
-        $this->post('/pt/contact', [])
-            ->assertSessionHasErrors([
-                'first_name' => 'O campo nome é obrigatório.',
-                'reason' => 'O campo motivo do contacto é obrigatório.',
-            ]);
+        $this->post('/pt/contact', [])->assertSessionHasErrors([
+            'first_name' => 'O campo nome é obrigatório.',
+            'reason' => 'O campo motivo do contacto é obrigatório.',
+        ]);
 
-        $this->post('/en/contact', [])
-            ->assertSessionHasErrors(['reason' => 'The reason for enquiry field is required.']);
+        $this->post('/en/contact', [])->assertSessionHasErrors([
+            'reason' => 'The reason for enquiry field is required.',
+        ]);
 
         $this->post('/en/contact', ['reason' => 'spa'])->assertSessionHasErrors('reason'); // removed option
 
@@ -132,9 +172,15 @@ class SiteTest extends TestCase
             'email' => 'claire@example.com',
             'reason' => 'room',
             'message' => 'Deux nuits en mai, s’il vous plaît.',
-        ])->assertRedirect(url('/fr/contact').'#contactform')->assertSessionHas('contact_sent');
+        ])
+            ->assertRedirect(url('/fr/contact') . '#contactform')
+            ->assertSessionHas('contact_sent');
 
-        $this->assertDatabaseHas('contact_messages', ['email' => 'claire@example.com', 'reason' => 'room', 'locale' => 'fr']);
+        $this->assertDatabaseHas('contact_messages', [
+            'email' => 'claire@example.com',
+            'reason' => 'room',
+            'locale' => 'fr',
+        ]);
     }
 
     public function test_contact_honeypot_discards_bots(): void
@@ -153,8 +199,12 @@ class SiteTest extends TestCase
 
     public function test_newsletter_subscription_is_unique_per_email(): void
     {
-        $this->from('/es')->post('/es/newsletter', ['name' => 'Jane', 'email' => 'Jane@Example.com'])->assertRedirect(url('/es').'#newsletter');
-        $this->from('/en')->post('/en/newsletter', ['name' => 'Jane S.', 'email' => 'jane@example.com'])->assertRedirect(url('/en').'#newsletter');
+        $this->from('/es')
+            ->post('/es/newsletter', ['name' => 'Jane', 'email' => 'Jane@Example.com'])
+            ->assertRedirect(url('/es') . '#newsletter');
+        $this->from('/en')
+            ->post('/en/newsletter', ['name' => 'Jane S.', 'email' => 'jane@example.com'])
+            ->assertRedirect(url('/en') . '#newsletter');
 
         $this->assertSame(1, NewsletterSubscriber::count());
         $this->assertSame('Jane S.', NewsletterSubscriber::first()->name);
@@ -172,11 +222,16 @@ class SiteTest extends TestCase
     }
 
     #[DataProvider('languages')]
-    public function test_room_page_is_fully_translated(string $locale, string $htmlLang, string $name, string $nav, string $price): void
-    {
+    public function test_room_page_is_fully_translated(
+        string $locale,
+        string $htmlLang,
+        string $name,
+        string $nav,
+        string $price,
+    ): void {
         $this->get("/$locale/rooms/executive-lounge")
             ->assertOk()
-            ->assertSee('<html lang="'.$htmlLang.'">', false)
+            ->assertSee('<html lang="' . $htmlLang . '">', false)
             ->assertSee("<title>$name | Hotel Reina</title>", false) // translated database content
             ->assertSee($nav, false) // translated interface text
             ->assertSee($this->price($price))
@@ -189,12 +244,15 @@ class SiteTest extends TestCase
 
         foreach (['pt' => 'Português', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français'] as $locale => $name) {
             $response
-                ->assertSee('href="'.url("/$locale/rooms/twin-room").'" hreflang', false)
+                ->assertSee('href="' . url("/$locale/rooms/twin-room") . '" hreflang', false)
                 ->assertSee('images/flags/', false)
                 ->assertSee($name);
         }
 
-        $response->assertSee('<link rel="alternate" hreflang="x-default" href="'.url('/rooms/twin-room').'">', false);
+        $response->assertSee(
+            '<link rel="alternate" hreflang="x-default" href="' . url('/rooms/twin-room') . '">',
+            false,
+        );
     }
 
     public function test_root_redirects_to_the_browser_language(): void
@@ -227,9 +285,10 @@ class SiteTest extends TestCase
         $flatten = function (array $items, string $prefix = '') use (&$flatten): array {
             $keys = [];
             foreach ($items as $key => $value) {
-                $keys = is_array($value) && ! array_is_list($value)
-                    ? [...$keys, ...$flatten($value, "$prefix$key.")]
-                    : [...$keys, "$prefix$key"];
+                $keys =
+                    is_array($value) && !array_is_list($value)
+                        ? [...$keys, ...$flatten($value, "$prefix$key.")]
+                        : [...$keys, "$prefix$key"];
             }
 
             return $keys;
@@ -246,7 +305,11 @@ class SiteTest extends TestCase
             foreach (['pt', 'es', 'fr'] as $locale) {
                 $path = lang_path("$locale/$group");
                 $this->assertFileExists($path);
-                $this->assertEqualsCanonicalizing($expected, $flatten(require $path), "lang/$locale/$group differs from lang/en/$group");
+                $this->assertEqualsCanonicalizing(
+                    $expected,
+                    $flatten(require $path),
+                    "lang/$locale/$group differs from lang/en/$group",
+                );
             }
         }
     }
@@ -256,12 +319,16 @@ class SiteTest extends TestCase
         $this->assertSame(['superior-room', 'twin-room', 'executive-lounge'], Room::ordered()->pluck('slug')->all());
 
         foreach (Room::all() as $room) {
-            foreach ((fn () => $this->translatable)->call($room) as $attribute) {
+            foreach ((fn() => $this->translatable)->call($room) as $attribute) {
                 $values = $room->translations($attribute);
                 if ($values === []) {
                     continue; // optional fact not published yet
                 }
-                $this->assertEqualsCanonicalizing(['pt', 'en', 'es', 'fr'], array_keys($values), "{$room->slug}: $attribute");
+                $this->assertEqualsCanonicalizing(
+                    ['pt', 'en', 'es', 'fr'],
+                    array_keys($values),
+                    "{$room->slug}: $attribute",
+                );
             }
         }
     }

@@ -5,7 +5,8 @@
             <ul>
                 @foreach (config('hotel.navigation') as $route => $key)
                     <li style="--i: {{ $loop->index }}">
-                        <a href="{{ route($route) }}" @if (request()->routeIs($route, str_replace('.index', '.*', $route))) aria-current="page" @endif>{{ __("site.nav.$key") }}</a>
+                        <a href="{{ route($route) }}"
+                            @if (request()->routeIs($route, str_replace('.index', '.*', $route))) aria-current="page" @endif>{{ __("site.nav.$key") }}</a>
                     </li>
                 @endforeach
             </ul>
@@ -29,7 +30,8 @@
             </div>
         </div>
 
-        <a class="btn btn--outline-dark site-menu__cta" href="{{ route('spaces') }}">{{ __('site.actions.see_spaces') }}</a>
+        <a class="btn btn--outline-dark site-menu__cta"
+            href="{{ route('spaces') }}">{{ __('site.actions.see_spaces') }}</a>
 
         <ul class="site-menu__legal">
             <li><a href="{{ route('privacy') }}">{{ __('site.footer.privacy') }}</a></li>

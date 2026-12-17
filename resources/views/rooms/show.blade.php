@@ -19,7 +19,8 @@
 @endphp
 <x-layouts.app :title="$room->name" :description="$room->tagline" :og-image="$room->image">
     <x-hero :image="$room->image" :title="$room->name">
-        <a class="btn" href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_now') }}</a>
+        <a class="btn"
+            href="{{ route('contact', ['reason' => 'room']) }}#contactform">{{ __('site.actions.book_now') }}</a>
         <p class="hero__price">{{ Price::from($room->price_from) }}</p>
     </x-hero>
 

@@ -1,8 +1,20 @@
-.departments .kv__row { display: grid; grid-template-columns: 1fr 1fr 1fr; }
-.departments .kv__row dd { text-align: left; }
-.departments .kv__row > :last-child { text-align: right; }
+.departments .kv__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+.departments .kv__row dd {
+    text-align: left;
+}
+.departments .kv__row > :last-child {
+    text-align: right;
+}
 
 @media (max-width: 809.98px) {
-    .departments .kv__row { grid-template-columns: 1fr; gap: 4px; }
-    .departments .kv__row > :last-child { text-align: left; }
+    .departments .kv__row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    .departments .kv__row > :last-child {
+        text-align: left;
+    }
 }

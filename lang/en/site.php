@@ -3,7 +3,8 @@
 // Shared interface text: header, menu, footer, buttons, labels.
 return [
     'slogan' => 'Your Space, Your Comfort',
-    'description' => 'Hotel Reina — a 3-star hotel on Av. de Moçambique in Kumbeza, Marracuene. Comfortable rooms, a pool, a lagoon and event spaces.',
+    'description' =>
+        'Hotel Reina — a 3-star hotel on Av. de Moçambique in Kumbeza, Marracuene. Comfortable rooms, a pool, a lagoon and event spaces.',
     'skip' => 'Skip to content',
 
     'nav' => [

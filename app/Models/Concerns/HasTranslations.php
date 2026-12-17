@@ -32,8 +32,7 @@ trait HasTranslations
 
     private function pickTranslation(array $values): mixed
     {
-        return $values[app()->getLocale()]
-            ?? $values[config('app.fallback_locale')]
-            ?? (count($values) ? reset($values) : null);
+        return $values[app()->getLocale()] ??
+            ($values[config('app.fallback_locale')] ?? (count($values) ? reset($values) : null));
     }
 }

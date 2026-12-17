@@ -3,7 +3,8 @@
 // Textes communs de l’interface : en-tête, menu, pied de page, boutons, libellés.
 return [
     'slogan' => 'Votre Espace, Votre Confort',
-    'description' => 'Hotel Reina — hôtel 3 étoiles sur l’Av. de Moçambique, à Kumbeza, Marracuene. Chambres confortables, piscine, lagune et espaces pour événements.',
+    'description' =>
+        'Hotel Reina — hôtel 3 étoiles sur l’Av. de Moçambique, à Kumbeza, Marracuene. Chambres confortables, piscine, lagune et espaces pour événements.',
     'skip' => 'Aller au contenu',
 
     'nav' => [
@@ -40,7 +41,8 @@ return [
     'price' => [
         'from' => 'à partir de :price',
         'on_request' => 'Prix sur demande',
-        'note' => 'Prix indicatifs. Merci de confirmer le tarif et la disponibilité auprès de notre service de réservation.',
+        'note' =>
+            'Prix indicatifs. Merci de confirmer le tarif et la disponibilité auprès de notre service de réservation.',
         'thousands' => ' ',
     ],
 
