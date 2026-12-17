@@ -62,9 +62,8 @@ Os endereços antigos do template (`dining`, `wellness-spa`, `offers`) redirecio
 - **Quartos:** guardados na base de dados, em JSON com uma versão por idioma. O conteúdo está em `database/data/rooms.php` (preço, categoria do separador, textos). Depois de o alterares, corre `php artisan db:seed`: os quartos são atualizados pelo slug e os que saíram do ficheiro são apagados.
 - **Espaços (lagoa, jardim, salões, piscina):** imagens e ordem em `config/hotel.php`, textos em `lang/*/spaces.php`.
 - **Contactos, morada, redes sociais e ordem do menu:** em `config/hotel.php`. Este ficheiro só tem dados e estrutura; os textos estão em `lang/`.
-- **Estrutura das páginas:** em `resources/views/`.
-- **Visual:** em `resources/css/`, dividido por `base/`, `layout/`, `components/` e `pages/`. As cores e as medidas estão em `base/tokens.css`.
-- **Animações** (iguais às do template): em `resources/css/components/` e `resources/js/modules/`, com um ficheiro por componente.
+- **Cores, letras e medidas:** em `resources/css/base/tokens.css`.
+- **Animações** (iguais às do template): em `resources/css/components/` e `resources/js/components/`, com um ficheiro por componente.
   - Imagem do hero: zoom de 1,4 para 1 (1,8 s) e parallax ao rolar.
   - Título do hero: letra a letra, a sair de um desfoque.
   - Cabeçalho: fica branco a partir dos 60 px.
@@ -76,20 +75,63 @@ Os endereços antigos do template (`dining`, `wellness-spa`, `offers`) redirecio
 - **Fontes** (Cormorant Garamond e Jost): definidas em `vite.config.js` e servidas pelo próprio site.
 - **Imagens:** em `public/images/`.
 
+## Como o frontend está organizado
+
+As vistas, o CSS e o JavaScript usam as mesmas pastas. Para mudar o menu, por exemplo, procura `menu` em `layout/` nas três.
+
+| Pasta | Vistas (`resources/views/`) | CSS (`resources/css/`) | JS (`resources/js/`) |
+|---|---|---|---|
+| `layout/` | Cabeçalho, menu, rodapé, logótipo e idiomas, em `components/layout/` | Igual | Igual |
+| `components/` | Peças reutilizáveis: banner, galeria, ícones, campos de formulário (`form/`), contactos (`contact/`), quarto (`room/`) | Igual | Só as que têm movimento |
+| `pages/` | Uma vista por página | O que é só dessa página | |
+| `base/` | | Cores, letras, grelha e classes utilitárias | |
+| `utils/` | | | Funções partilhadas |
+
 ## Como o backend está organizado
+
+O site e a API usam os mesmos modelos, regras e textos. Só mudam o controlador e a resposta: o site devolve páginas e a API devolve JSON.
 
 | Pasta | O que faz |
 |---|---|
-| `routes/web.php` | Liga cada endereço ao método de um controlador |
-| `app/Http/Controllers/` | Recebe o pedido, vai buscar os dados e escolhe a vista |
+| `routes/web.php` | Endereços do site |
+| `routes/api.php`, `routes/api/v1.php` | Versões da API e endereços de cada versão |
+| `app/Http/Controllers/Web/` | Controladores do site |
+| `app/Http/Controllers/Api/V1/` | Controladores da versão 1 da API |
+| `app/Http/Resources/V1/` | Formato do JSON da versão 1 |
+| `app/Http/Middleware/` | Corre antes do controlador: `SetWebLocale` lê o idioma do endereço e `SetApiLocale` lê-o do cabeçalho |
 | `app/Http/Requests/` | Regras dos formulários. `PublicFormRequest` tem o que os dois partilham: campo contra robôs, idioma e regresso ao formulário |
-| `app/Http/Middleware/SetLocale.php` | Aplica o idioma que vem no endereço |
 | `app/Models/` | Tabelas da base de dados. `Room` sabe o seu preço (`priceLabel()`) e as suas características (`facts()`) |
 | `app/Enums/EnquiryReason.php` | Motivos de contacto, com o texto e o link de cada um |
 | `app/Support/` | `Locales` (idiomas) e `Price` (preços em meticais) |
 | `config/` | Só o que é próprio do hotel. O resto usa os valores do Laravel e do `.env` |
 
 Para alterar outra configuração do Laravel, corre `php artisan config:publish` e escolhe o ficheiro.
+
+## API
+
+Dá os dados do hotel em JSON, por exemplo para uma aplicação de telemóvel. A versão vem no endereço, a forma mais usada segundo [restfulapi.net](https://restfulapi.net/versioning/).
+
+| Método | Endereço | O que faz |
+|---|---|---|
+| GET | `/api/v1/rooms` | Lista dos quartos |
+| GET | `/api/v1/rooms/{slug}` | Um quarto |
+| GET | `/api/v1/spaces` | Espaços do hotel |
+| POST | `/api/v1/contact-messages` | Envia uma mensagem: `first_name`, `last_name`, `email`, `phone` (opcional), `reason` (`general`, `room`, `lagoon`, `events`), `message` |
+| POST | `/api/v1/newsletter-subscribers` | Inscreve na newsletter: `name`, `email` |
+
+```bash
+curl -H "Accept-Language: en" http://127.0.0.1:8000/api/v1/rooms/twin-room
+```
+
+- **Idioma:** o do cabeçalho `Accept-Language` (`pt`, `en`, `es`, `fr`). Sem ele, português.
+- **Respostas:** `200` ou `201` se correu bem, `404` se não existe, `422` se os dados estão errados, `429` se passou o limite de 60 pedidos por minuto.
+- **As mensagens recebidas não são públicas:** a API só as recebe, nunca as mostra.
+
+**Quando criar a versão 2:** só se uma mudança partir quem já usa a API, como retirar um campo, mudar o nome ou o tipo. Acrescentar campos ou endereços novos não precisa de versão nova.
+
+1. Copia `Controllers/Api/V1` e `Resources/V1` para `V2` e muda lá o que for preciso.
+2. Cria `routes/api/v2.php` e acrescenta a linha `v2` em `routes/api.php`.
+3. Mantém a `v1` a funcionar e avisa quem a usa antes de a retirar.
 
 ## Formulários
 
@@ -109,7 +151,7 @@ php artisan tinker --execute="App\Models\ContactMessage::latest()->get()->toArra
 php artisan test
 ```
 
-Estão em `tests/Feature/`, um ficheiro por assunto: páginas, quartos, contacto, newsletter e idiomas.
+Estão em `tests/Feature/Web/` (site) e `tests/Feature/Api/` (API), um ficheiro por assunto.
 
 ## Estilo do código
 
