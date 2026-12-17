@@ -1,0 +1,29 @@
+{
+	admin off
+	frankenphp
+}
+
+(site) {
+	root * /app/public
+	encode zstd br gzip
+
+	# O nome destes ficheiros muda quando o conteúdo muda, por isso o navegador pode guardá-los.
+	@build path /build/assets/*
+	header @build Cache-Control "public, max-age=31536000, immutable"
+
+	# Nas páginas, o Laravel já envia este cabeçalho. Aqui é para as imagens, o CSS e o JavaScript.
+	header ?X-Content-Type-Options nosniff
+	header -Server
+	php_server
+}
+
+# Com um domínio em SERVER_NAME, o certificado HTTPS é pedido e renovado sozinho.
+{$SERVER_NAME:localhost} {
+	import site
+}
+
+# Só para o Docker verificar se o site está a funcionar. Não é acessível de fora.
+http://:8080 {
+	bind 127.0.0.1
+	import site
+}

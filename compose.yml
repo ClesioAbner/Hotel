@@ -1,0 +1,23 @@
+# Corre o site neste computador, tal como vai correr no servidor: docker compose up --build
+name: hotel-reina
+
+services:
+  app:
+    image: hotel-reina:local
+    build: .
+    env_file: .env
+    environment:
+      APP_URL: http://localhost:${APP_PORT:-8000}
+      SERVER_NAME: :80
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /var/lib/hotel/database.sqlite
+      LOG_CHANNEL: stderr
+    ports:
+      - 127.0.0.1:${APP_PORT:-8000}:80
+    volumes:
+      - database:/var/lib/hotel
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+
+volumes:
+  database:
