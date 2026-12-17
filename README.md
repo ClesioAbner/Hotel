@@ -32,7 +32,7 @@ APP_DEBUG=false
 APP_URL=https://hotelreina.co.mz
 ```
 
-Com `APP_DEBUG=true`, uma página de erro mostra a estrutura interna do site a qualquer visitante. Depois, no servidor:
+O `APP_URL` tem de ser o domínio certo: o site recusa pedidos para qualquer outro. Com `APP_DEBUG=true`, uma página de erro mostra a estrutura interna do site a qualquer visitante. Depois, no servidor:
 
 ```bash
 composer install --no-dev --optimize-autoloader
@@ -41,7 +41,11 @@ php artisan migrate --seed --force
 php artisan optimize        # guarda configuração, rotas e vistas em cache
 ```
 
-O servidor web tem de apontar para a pasta `public/`, nunca para a raiz do projecto.
+O servidor web tem de:
+
+- apontar para a pasta `public/`, nunca para a raiz do projecto;
+- ter um certificado HTTPS e redirecionar HTTP para HTTPS;
+- se estiver atrás da Cloudflare ou de outro intermediário, ter os IP dele em `TRUSTED_PROXIES`, no `.env`. Sem isso, todos os visitantes contam como um só nos limites de pedidos.
 
 Para procurar falhas de segurança nos pacotes, de vez em quando: `composer audit` e `npm audit`.
 
@@ -121,7 +125,7 @@ O site e a API usam os mesmos modelos, regras e textos. Só mudam o controlador 
 | `app/Http/Controllers/Web/` | Controladores do site |
 | `app/Http/Controllers/Api/V1/` | Controladores da versão 1 da API |
 | `app/Http/Resources/V1/` | Formato do JSON da versão 1 |
-| `app/Http/Middleware/` | Corre antes do controlador: `SetWebLocale` lê o idioma do endereço e `SetApiLocale` lê-o do cabeçalho |
+| `app/Http/Middleware/` | Corre antes do controlador: `SetWebLocale` lê o idioma do endereço, `SetApiLocale` lê-o do cabeçalho e `AddSecurityHeaders` protege todas as respostas |
 | `app/Http/Requests/` | Regras dos formulários. `PublicFormRequest` tem o que os dois partilham: campo contra robôs, idioma e regresso ao formulário |
 | `app/Models/` | Tabelas da base de dados. `Room` sabe o seu preço (`priceLabel()`) e as suas características (`facts()`) |
 | `app/Enums/EnquiryReason.php` | Motivos de contacto, com o texto e o link de cada um |
@@ -156,11 +160,28 @@ curl -H "Accept-Language: en" http://127.0.0.1:8000/api/v1/rooms/twin-room
 2. Cria `routes/api/v2.php` e acrescenta a linha `v2` em `routes/api.php`.
 3. Mantém a `v1` a funcionar e avisa quem a usa antes de a retirar.
 
+## Segurança
+
+| Ameaça | Proteção |
+|---|---|
+| **XSS** (injetar scripts na página) | O Blade escapa todos os textos, e a `Content-Security-Policy` impede o navegador de correr scripts que não sejam do site |
+| **CSRF** (outro site enviar formulários em nome do visitante) | Código secreto em cada formulário (`@csrf`) e cookies `SameSite` |
+| **Injeção de SQL** | Todos os dados passam pelo Eloquent, que os separa da consulta |
+| **Demasiados pedidos** | Por visitante: 120 páginas e 60 pedidos à API por minuto; 5 formulários por minuto e 30 por hora |
+| **Spam** | Campo invisível que só os robôs preenchem |
+| **Clickjacking** (mostrar o site dentro de outro) | `X-Frame-Options` e `frame-ancestors` |
+| **Roubo da sessão** | Sessão cifrada; cookies `HttpOnly` e, no servidor, só por HTTPS |
+| **Domínio falso** | O site só responde ao domínio de `APP_URL` e aos seus subdomínios |
+
+Os limites estão em `app/Providers/AppServiceProvider.php` e os cabeçalhos em `app/Http/Middleware/AddSecurityHeaders.php`. Para usar um serviço externo (mapa incorporado, Google Analytics, vídeo), é preciso acrescentar o endereço dele à `Content-Security-Policy`; sem isso, o navegador bloqueia-o.
+
+As páginas de erro estão em `resources/views/errors/`, com os textos em `lang/*/errors.php`.
+
 ## Formulários
 
 - **Contacto:** as mensagens ficam guardadas na tabela `contact_messages`.
 - **Newsletter:** as inscrições ficam guardadas na tabela `newsletter_subscribers`, sem emails repetidos.
-- Os dois formulários têm validação, limite de 5 envios por minuto e um campo invisível (honeypot) contra spam. O limite é por visitante e partilhado pelos dois.
+- Os dois formulários têm validação, limite de envios e um campo invisível (honeypot) contra spam. O limite é por visitante e partilhado pelos dois.
 
 Para ver as mensagens recebidas:
 
