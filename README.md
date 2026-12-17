@@ -22,6 +22,29 @@ Enquanto editas CSS ou JS, corre `npm run dev` num segundo terminal. As alteraç
 
 > **Nota (Windows):** o `php artisan serve` atende um pedido de cada vez. Se fizeres scroll muito rápido, de vez em quando uma imagem pode não carregar (`ERR_CONNECTION_RESET`). Num servidor a sério (Apache/Nginx, XAMPP, Laravel Herd) isto não acontece.
 
+## Publicar o site
+
+No ficheiro `.env` do servidor:
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://hotelreina.co.mz
+```
+
+Com `APP_DEBUG=true`, uma página de erro mostra a estrutura interna do site a qualquer visitante. Depois, no servidor:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --seed --force
+php artisan optimize        # guarda configuração, rotas e vistas em cache
+```
+
+O servidor web tem de apontar para a pasta `public/`, nunca para a raiz do projecto.
+
+Para procurar falhas de segurança nos pacotes, de vez em quando: `composer audit` e `npm audit`.
+
 ## Idiomas
 
 O site existe em **português** (🇲🇿, idioma por omissão), **inglês** (🇬🇧), **espanhol** (🇪🇸) e **francês** (🇫🇷). O idioma faz parte do URL (`/pt/rooms`, `/en/rooms`, `/es/rooms`, `/fr/rooms`). Assim cada versão pode ser partilhada e indexada pelo Google em separado.
