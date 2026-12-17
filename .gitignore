@@ -1,27 +1,55 @@
-*.log
-.DS_Store
+# Segredos: senhas, chaves e configuração de cada computador.
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
+.env.*
+!.env.example
+!.env.production.example
 /auth.json
+/storage/*.key
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Dados dos clientes: base de dados e cópias.
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sql
+/backups
+
+# Instalado ou compilado: volta a criar-se com composer install, npm ci e npm run build.
+/vendor
 /node_modules
 /public/build
-/public/fonts-manifest.dev.json
 /public/hot
 /public/storage
-/storage/*.key
+/public/fonts-manifest.dev.json
+
+# Registos e ficheiros temporários.
+*.log
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
 /storage/pail
-/vendor
-_ide_helper.php
-Homestead.json
-Homestead.yaml
+
+# Docker: alterações só deste computador.
+compose.override.yml
+
+# Editores, assistentes e sistema operativo.
+/.idea
+/.vscode
+/.zed
+/.nova
+/.fleet
+/.cursor/
+/.codex
+/.claude/
+CLAUDE.md
+AGENTS.md
+.mcp.json
+.phpactor.json
+_ide_helper*.php
+.phpstorm.meta.php
+.DS_Store
 Thumbs.db
+desktop.ini
