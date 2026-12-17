@@ -6,7 +6,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    commit-message: &message
+    commit-message:
       prefix: '[HotelReina] build'
     groups:
       composer:
@@ -16,7 +16,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    commit-message: *message
+    commit-message:
+      prefix: '[HotelReina] build'
     groups:
       npm:
         update-types: [minor, patch]
@@ -25,13 +26,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    commit-message: *message
+    commit-message:
+      prefix: '[HotelReina] build'
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
-    commit-message: *message
+    commit-message:
+      prefix: '[HotelReina] build'
     groups:
       actions:
         patterns: ['*']
