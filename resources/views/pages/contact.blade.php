@@ -1,13 +1,7 @@
-<x-layouts.app :title="__('contact.title')" og-image="images/heroes/contact.jpg">
+<x-layout.app :title="__('contact.title')" og-image="images/heroes/contact.jpg">
     <x-hero image="images/heroes/contact.jpg" :title="__('contact.title')" />
 
-    <section class="section">
-        <div class="container intro-center">
-            <h2 class="title-lg">{{ __('contact.intro_title') }}</h2>
-            <p class="lead">{{ __('contact.intro_lead') }}</p>
-            <p>{{ __('contact.intro_text') }}</p>
-        </div>
-    </section>
+    <x-intro page="contact" />
 
     <section class="section section--tight-top" id="contactform">
         <div class="container split split--top">
@@ -21,44 +15,16 @@
                 <form class="form" method="POST" action="{{ route('contact.store') }}" novalidate>
                     @csrf
                     <div class="form__row">
-                        <div class="field @error('first_name') field--error @enderror">
-                            <label for="first_name">{{ __('contact.fields.first_name') }}</label>
-                            <input class="input" id="first_name" name="first_name" type="text"
-                                placeholder="{{ __('contact.placeholders.first_name') }}"
-                                value="{{ old('first_name') }}" autocomplete="given-name" required>
-                            @error('first_name')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="field @error('last_name') field--error @enderror">
-                            <label for="last_name">{{ __('contact.fields.last_name') }}</label>
-                            <input class="input" id="last_name" name="last_name" type="text"
-                                placeholder="{{ __('contact.placeholders.last_name') }}"
-                                value="{{ old('last_name') }}" autocomplete="family-name" required>
-                            @error('last_name')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
+                        <x-form.field name="first_name" :label="__('contact.fields.first_name')" :placeholder="__('contact.placeholders.first_name')" autocomplete="given-name"
+                            required />
+                        <x-form.field name="last_name" :label="__('contact.fields.last_name')" :placeholder="__('contact.placeholders.last_name')" autocomplete="family-name"
+                            required />
                     </div>
-                    <div class="field @error('email') field--error @enderror">
-                        <label for="email">{{ __('contact.fields.email') }}</label>
-                        <input class="input" id="email" name="email" type="email"
-                            placeholder="{{ __('site.footer.email_placeholder') }}" value="{{ old('email') }}"
-                            autocomplete="email" required>
-                        @error('email')
-                            <span class="field__error">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="field @error('phone') field--error @enderror">
-                        <label for="phone">{{ __('contact.fields.phone') }}</label>
-                        <input class="input" id="phone" name="phone" type="tel" placeholder="+258"
-                            value="{{ old('phone') }}" autocomplete="tel">
-                        @error('phone')
-                            <span class="field__error">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="field @error('reason') field--error @enderror">
-                        <label for="reason">{{ __('contact.fields.reason') }}</label>
+                    <x-form.field name="email" :label="__('contact.fields.email')" type="email" :placeholder="__('site.footer.email_placeholder')" autocomplete="email"
+                        required />
+                    <x-form.field name="phone" :label="__('contact.fields.phone')" type="tel" placeholder="+258"
+                        autocomplete="tel" />
+                    <x-form.field name="reason" :label="__('contact.fields.reason')">
                         <select class="input" id="reason" name="reason" required>
                             <option value="" disabled @selected(!old('reason', $selectedReason))>
                                 {{ __('contact.placeholders.select') }}</option>
@@ -67,18 +33,11 @@
                                     {{ $reason->label() }}</option>
                             @endforeach
                         </select>
-                        @error('reason')
-                            <span class="field__error">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <div class="field @error('message') field--error @enderror">
-                        <label for="message">{{ __('contact.fields.message') }}</label>
+                    </x-form.field>
+                    <x-form.field name="message" :label="__('contact.fields.message')">
                         <textarea class="input" id="message" name="message" placeholder="{{ __('contact.placeholders.message') }}" required>{{ old('message') }}</textarea>
-                        @error('message')
-                            <span class="field__error">{{ $message }}</span>
-                        @enderror
-                    </div>
-                    <x-honeypot />
+                    </x-form.field>
+                    <x-form.honeypot />
                     <button class="btn btn--block" type="submit">{{ __('contact.send') }}</button>
                 </form>
             </div>
@@ -94,7 +53,7 @@
             <dl class="kv mt-sm">
                 <div class="kv__row">
                     <dt>{{ __('contact.address') }}</dt>
-                    <dd><x-address /><br><a href="{{ config('hotel.map_url') }}" target="_blank"
+                    <dd><x-contact.address /><br><a href="{{ config('hotel.map_url') }}" target="_blank"
                             rel="noopener">{{ __('site.actions.map') }}</a></dd>
                 </div>
                 {{-- Texto nosso, em lang/. Só contém um <br>. --}}
@@ -104,7 +63,7 @@
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.phone') }}</dt>
-                    <dd><x-phone-link /></dd>
+                    <dd><x-contact.phone /></dd>
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.whatsapp') }}</dt>
@@ -113,15 +72,13 @@
                 </div>
                 <div class="kv__row">
                     <dt>{{ __('contact.mail') }}</dt>
-                    <dd><x-email-link /></dd>
+                    <dd><x-contact.email /></dd>
                 </div>
             </dl>
         </div>
     </section>
 
-    <section class="banner banner--plain" aria-hidden="true">
-        <img class="banner__image" src="{{ asset('images/about/lobby-staff.jpg') }}" alt="" loading="lazy">
-    </section>
+    <x-banner image="images/about/lobby-staff.jpg" />
 
     <section class="section">
         <div class="container departments">
@@ -130,11 +87,11 @@
                 @foreach (config('hotel.departments') as $department)
                     <div class="kv__row">
                         <dt>{{ __("contact.departments.{$department['key']}") }}</dt>
-                        <dd><x-email-link :email="$department['email']" /></dd>
-                        <dd><x-phone-link :phone="$department['phone']" /></dd>
+                        <dd><x-contact.email :email="$department['email']" /></dd>
+                        <dd><x-contact.phone :phone="$department['phone']" /></dd>
                     </div>
                 @endforeach
             </dl>
         </div>
     </section>
-</x-layouts.app>
+</x-layout.app>

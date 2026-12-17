@@ -1,4 +1,4 @@
-<x-layouts.app :title="__('home.title')">
+<x-layout.app :title="__('home.title')">
     <x-hero image="images/heroes/home.jpg" :title="__('home.hero')" full />
 
     <section class="section">
@@ -11,20 +11,17 @@
                 </div>
             </div>
             <div class="welcome__side">
-                <x-logo class="welcome__logo" size="lg" />
-                <x-contact-list class="welcome__contacts" :city="config('hotel.city')" />
+                <x-layout.logo class="welcome__logo" size="lg" />
+                <x-contact.list class="welcome__contacts" :city="config('hotel.city')" />
             </div>
         </div>
     </section>
 
-    <section class="banner">
-        <img class="banner__image" src="{{ asset('images/heroes/rooms.jpg') }}" alt="" loading="lazy">
-        <div class="banner__content">
-            <h2 class="title-xl">{{ __('home.rooms_title') }}</h2>
-            <p>{{ __('home.rooms_text') }}</p>
-            <a class="btn" href="{{ route('rooms.index') }}">{{ __('site.actions.see_all_rooms') }}</a>
-        </div>
-    </section>
+    <x-banner image="images/heroes/rooms.jpg">
+        <h2 class="title-xl">{{ __('home.rooms_title') }}</h2>
+        <p>{{ __('home.rooms_text') }}</p>
+        <a class="btn" href="{{ route('rooms.index') }}">{{ __('site.actions.see_all_rooms') }}</a>
+    </x-banner>
 
     <section class="section">
         <div class="container">
@@ -80,4 +77,4 @@
             </div>
         </div>
     </section>
-</x-layouts.app>
+</x-layout.app>

@@ -1,4 +1,4 @@
-<x-layouts.app :title="__('about.title')" og-image="images/heroes/about.jpg">
+<x-layout.app :title="__('about.title')" og-image="images/heroes/about.jpg">
     <x-hero image="images/heroes/about.jpg" :title="config('hotel.short_name')" />
 
     <section class="section">
@@ -22,9 +22,7 @@
         </div>
     </section>
 
-    <section class="banner banner--plain" aria-hidden="true">
-        <img class="banner__image" src="{{ asset('images/heroes/contact.jpg') }}" alt="" loading="lazy">
-    </section>
+    <x-banner image="images/heroes/contact.jpg" />
 
     <section class="section">
         <div class="container">
@@ -51,4 +49,4 @@
     <div class="container pb-section">
         <x-slideshow :images="['images/about/lobby-staff.jpg', 'images/contact/concierge.jpg', 'images/spaces/halls.jpg']" :label="__('about.gallery')" />
     </div>
-</x-layouts.app>
+</x-layout.app>

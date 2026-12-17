@@ -38,14 +38,14 @@
 <body>
     <a class="visually-hidden" href="#main">{{ __('site.skip') }}</a>
 
-    @include('partials.header')
-    @include('partials.menu')
+    <x-layout.header />
+    <x-layout.menu />
 
     <main id="main">
         {{ $slot }}
     </main>
 
-    @include('partials.footer')
+    <x-layout.footer />
 </body>
 
 </html>

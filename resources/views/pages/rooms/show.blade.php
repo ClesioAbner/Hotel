@@ -11,7 +11,7 @@
         'private_bathroom' => 'bath',
     ];
 @endphp
-<x-layouts.app :title="$room->name" :description="$room->tagline" :og-image="$room->image">
+<x-layout.app :title="$room->name" :description="$room->tagline" :og-image="$room->image">
     <x-hero :image="$room->image" :title="$room->name">
         <a class="btn" href="{{ EnquiryReason::Room->contactUrl() }}">{{ __('site.actions.book_now') }}</a>
         <p class="hero__price">{{ $room->priceLabel() }}</p>
@@ -29,11 +29,7 @@
 
     @if ($room->facts())
         <section class="facts-band" aria-label="{{ __('rooms.facts') }}">
-            <ul class="container facts-band__list">
-                @foreach ($room->facts() as $icon => $value)
-                    <li><x-icon :name="$icon" /> {{ $value }}</li>
-                @endforeach
-            </ul>
+            <x-room.facts class="container facts-band__list" :room="$room" />
         </section>
     @endif
 
@@ -61,7 +57,7 @@
                 <h2 class="title-xl section-head">{{ __('rooms.others') }}</h2>
                 <div class="grid grid--2">
                     @foreach ($others as $other)
-                        <x-room-card :room="$other" />
+                        <x-room.card :room="$other" />
                     @endforeach
                 </div>
             </div>
@@ -69,4 +65,4 @@
     @endif
 
     <x-back-link :href="route('rooms.index')" :label="__('rooms.title')" />
-</x-layouts.app>
+</x-layout.app>

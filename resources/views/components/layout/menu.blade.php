@@ -15,13 +15,13 @@
         <div class="site-menu__info">
             <div>
                 <h2 class="site-menu__label">{{ __('contact.address') }}</h2>
-                <p>{{ config('hotel.short_name') }}<br><x-address /></p>
+                <p>{{ config('hotel.short_name') }}<br><x-contact.address /></p>
             </div>
             <div>
                 <h2 class="site-menu__label">{{ __('contact.details_title') }}</h2>
                 <p>
-                    <x-phone-link /><br>
-                    <x-email-link />
+                    <x-contact.phone /><br>
+                    <x-contact.email />
                 </p>
             </div>
             <div>
@@ -38,6 +38,6 @@
             <li><a href="{{ route('terms') }}">{{ __('site.footer.terms') }}</a></li>
         </ul>
 
-        <x-language-switcher variant="inline" class="site-menu__lang" />
+        <x-layout.language-switcher variant="inline" class="site-menu__lang" />
     </div>
 </div>

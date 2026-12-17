@@ -1,12 +1,13 @@
-import { initCarousels } from './modules/carousel';
-import { initHeader } from './modules/header';
-import { initHeroParallax, initHeroTitle } from './modules/hero';
-import { initLanguageSwitcher } from './modules/language-switcher';
-import { initMenu } from './modules/menu';
-import { initSlideshows } from './modules/slideshow';
-import { initTabs } from './modules/tabs';
-import { initTimeline } from './modules/timeline';
+import { initCarousels } from './components/carousel';
+import { initHeroParallax, initHeroTitle } from './components/hero';
+import { initSlideshows } from './components/slideshow';
+import { initTabs } from './components/tabs';
+import { initTimeline } from './components/timeline';
+import { initHeader } from './layout/header';
+import { initLanguageSwitcher } from './layout/language-switcher';
+import { initMenu } from './layout/menu';
 
+// Cada função procura o seu elemento na página e não faz nada se ele não existir.
 initHeader();
 initMenu();
 initLanguageSwitcher();

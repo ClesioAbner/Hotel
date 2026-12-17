@@ -1,13 +1,7 @@
-<x-layouts.app :title="__('rooms.title')" og-image="images/heroes/rooms.jpg">
+<x-layout.app :title="__('rooms.title')" og-image="images/heroes/rooms.jpg">
     <x-hero image="images/heroes/rooms.jpg" :title="__('rooms.title')" />
 
-    <section class="section">
-        <div class="container intro-center">
-            <h2 class="title-lg">{{ __('rooms.intro_title') }}</h2>
-            <p class="lead">{{ __('rooms.intro_lead') }}</p>
-            <p>{{ __('rooms.intro_text') }}</p>
-        </div>
-    </section>
+    <x-intro page="rooms" />
 
     <section class="section section--tight-top">
         <div class="container" data-tabs>
@@ -25,7 +19,7 @@
                     aria-labelledby="tab-{{ $category }}">
                     <div class="grid grid--2">
                         @foreach ($group as $room)
-                            <x-room-card :room="$room" />
+                            <x-room.card :room="$room" />
                         @endforeach
                     </div>
                 </div>
@@ -34,4 +28,4 @@
             <p class="small center-x mt-md price-note">{{ __('site.price.note') }}</p>
         </div>
     </section>
-</x-layouts.app>
+</x-layout.app>

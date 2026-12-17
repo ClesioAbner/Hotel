@@ -10,12 +10,12 @@ class RoomController extends Controller
 {
     public function index(): View
     {
-        return view('rooms.index', ['rooms' => Room::ordered()->get()]);
+        return view('pages.rooms.index', ['rooms' => Room::ordered()->get()]);
     }
 
     public function show(Room $room): View
     {
-        return view('rooms.show', [
+        return view('pages.rooms.show', [
             'room' => $room,
             'others' => Room::ordered()->whereKeyNot($room)->get(),
         ]);

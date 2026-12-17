@@ -1,6 +1,6 @@
 <footer class="site-footer">
     <div class="container">
-        <x-logo class="site-footer__logo" size="lg" />
+        <x-layout.logo class="site-footer__logo" size="lg" />
 
         <div class="site-footer__cols">
             <nav aria-labelledby="footer-nav">
@@ -30,25 +30,11 @@
                 @else
                     <form class="form" method="POST" action="{{ route('newsletter.store') }}">
                         @csrf
-                        <div class="field @error('name', 'newsletter') field--error @enderror">
-                            <label for="nl-name">{{ __('site.footer.name') }}</label>
-                            <input class="input" id="nl-name" name="name" type="text"
-                                placeholder="{{ __('site.footer.name_placeholder') }}" value="{{ old('name') }}"
-                                autocomplete="name" required>
-                            @error('name', 'newsletter')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <div class="field @error('email', 'newsletter') field--error @enderror">
-                            <label for="nl-email">{{ __('site.footer.email') }}</label>
-                            <input class="input" id="nl-email" name="email" type="email"
-                                placeholder="{{ __('site.footer.email_placeholder') }}" value="{{ old('email') }}"
-                                autocomplete="email" required>
-                            @error('email', 'newsletter')
-                                <span class="field__error">{{ $message }}</span>
-                            @enderror
-                        </div>
-                        <x-honeypot id="nl-website" />
+                        <x-form.field name="name" id="nl-name" bag="newsletter" :label="__('site.footer.name')" :placeholder="__('site.footer.name_placeholder')"
+                            autocomplete="name" required />
+                        <x-form.field name="email" id="nl-email" bag="newsletter" :label="__('site.footer.email')" type="email"
+                            :placeholder="__('site.footer.email_placeholder')" autocomplete="email" required />
+                        <x-form.honeypot id="nl-website" />
                         <button class="btn btn--outline-white btn--block"
                             type="submit">{{ __('site.actions.submit') }}</button>
                     </form>

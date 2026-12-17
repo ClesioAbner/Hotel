@@ -1,14 +1,10 @@
+/* A ordem conta: com a mesma força, ganha a regra que vem depois. */
 @import './base/tokens.css';
 @import './base/reset.css';
 @import './base/typography.css';
-
-@import './layout/layout.css';
+@import './base/layout.css';
 
 @import './components/button.css';
-@import './components/logo.css';
-@import './components/header.css';
-@import './components/language-switcher.css';
-@import './components/menu.css';
 @import './components/hero.css';
 @import './components/banner.css';
 @import './components/card.css';
@@ -20,7 +16,12 @@
 @import './components/key-value.css';
 @import './components/back-link.css';
 @import './components/form.css';
-@import './components/footer.css';
+
+@import './layout/logo.css';
+@import './layout/header.css';
+@import './layout/language-switcher.css';
+@import './layout/menu.css';
+@import './layout/footer.css';
 
 @import './pages/home.css';
 @import './pages/about.css';
@@ -29,4 +30,4 @@
 @import './pages/contact.css';
 @import './pages/legal.css';
 
-@import './utilities.css';
+@import './base/utilities.css';

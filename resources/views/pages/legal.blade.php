@@ -4,7 +4,7 @@
     $mailLink = '<a href="mailto:' . e($email) . '">' . e($email) . '</a>';
     $title = __("legal.$page.title");
 @endphp
-<x-layouts.app :title="$title">
+<x-layout.app :title="$title">
     <x-hero image="images/heroes/contact.jpg" :title="$title" />
 
     <section class="section">
@@ -15,4 +15,4 @@
             @endforeach
         </div>
     </section>
-</x-layouts.app>
+</x-layout.app>

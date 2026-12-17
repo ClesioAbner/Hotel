@@ -1,14 +1,8 @@
 @use('App\Enums\EnquiryReason')
-<x-layouts.app :title="__('spaces.title')" og-image="images/heroes/spaces.jpg">
+<x-layout.app :title="__('spaces.title')" og-image="images/heroes/spaces.jpg">
     <x-hero image="images/heroes/spaces.jpg" :title="__('spaces.title')" />
 
-    <section class="section">
-        <div class="container intro-center">
-            <h2 class="title-lg">{{ __('spaces.intro_title') }}</h2>
-            <p class="lead">{{ __('spaces.intro_lead') }}</p>
-            <p>{{ __('spaces.intro_text') }}</p>
-        </div>
-    </section>
+    <x-intro page="spaces" />
 
     <section class="section section--tight-top">
         <div class="container">
@@ -41,12 +35,9 @@
         </div>
     </section>
 
-    <section class="banner">
-        <img class="banner__image" src="{{ asset('images/spaces/lagoon-2.jpg') }}" alt="" loading="lazy">
-        <div class="banner__content">
-            <h2 class="title-xl">{{ __('spaces.cta_title') }}</h2>
-            <p>{{ __('spaces.cta_text') }}</p>
-            <a class="btn" href="{{ EnquiryReason::Lagoon->contactUrl() }}">{{ __('site.actions.plan_event') }}</a>
-        </div>
-    </section>
-</x-layouts.app>
+    <x-banner image="images/spaces/lagoon-2.jpg">
+        <h2 class="title-xl">{{ __('spaces.cta_title') }}</h2>
+        <p>{{ __('spaces.cta_text') }}</p>
+        <a class="btn" href="{{ EnquiryReason::Lagoon->contactUrl() }}">{{ __('site.actions.plan_event') }}</a>
+    </x-banner>
+</x-layout.app>
