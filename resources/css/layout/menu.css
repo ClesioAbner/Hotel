@@ -79,7 +79,7 @@ body.menu-open .site-menu {
     margin-top: 28px;
 }
 
-/* Os links e o botão aparecem um a um; --i é a posição do link, definida na vista. */
+/* Os links e o botão aparecem um a um; --i é a posição do link, definida em resources/js/layout/menu.js. */
 .site-menu__nav li,
 .site-menu__cta {
     opacity: 0;

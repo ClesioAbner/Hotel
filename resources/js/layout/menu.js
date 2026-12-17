@@ -14,6 +14,9 @@ export function initMenu() {
         if (open) menu.querySelector('a')?.focus({ preventScroll: true });
     };
 
+    // Posição de cada link. O CSS usa-a para os mostrar um a um.
+    menu.querySelectorAll('.site-menu__nav li').forEach((item, i) => item.style.setProperty('--i', i));
+
     menu.inert = true;
     toggle.addEventListener('click', () => setOpen(!isOpen()));
     menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));

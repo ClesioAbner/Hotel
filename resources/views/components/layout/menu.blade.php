@@ -1,10 +1,9 @@
-{{-- --i é a posição do link. O CSS usa-a para os mostrar um a um quando o menu abre. --}}
 <div class="site-menu" id="site-menu">
     <div class="site-menu__inner">
         <nav class="site-menu__nav" aria-label="{{ __('site.menu.label') }}">
             <ul>
                 @foreach (config('hotel.navigation') as $route => $key)
-                    <li style="--i: {{ $loop->index }}">
+                    <li>
                         <a href="{{ route($route) }}"
                             @if (request()->routeIs($route, str_replace('.index', '.*', $route))) aria-current="page" @endif>{{ __("site.nav.$key") }}</a>
                     </li>

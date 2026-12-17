@@ -55,6 +55,14 @@ class Locales
         return self::isSupported($remembered) ? $remembered : self::fromHeader($request);
     }
 
+    // Idioma de uma página de erro. O erro pode acontecer antes de o idioma ser aplicado.
+    public static function forErrorPage(Request $request): string
+    {
+        $prefix = $request->segment(1);
+
+        return self::isSupported($prefix) ? $prefix : self::preferred($request);
+    }
+
     // Primeiro idioma do cabeçalho Accept-Language que o site tem, ou o idioma por omissão.
     public static function fromHeader(Request $request): string
     {

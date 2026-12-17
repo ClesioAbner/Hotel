@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddSecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -9,6 +10,12 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(web: __DIR__ . '/../routes/web.php', api: __DIR__ . '/../routes/api.php', health: '/up')
     ->withMiddleware(function (Middleware $middleware): void {
+        // Em todas as respostas, do site e da API.
+        $middleware->append(AddSecurityHeaders::class);
+
+        // No servidor, só aceita pedidos para o domínio de APP_URL e os seus subdomínios.
+        $middleware->trustHosts();
+
         // O cookie do idioma não guarda nada secreto, por isso não precisa de ser cifrado.
         $middleware->encryptCookies(except: ['locale']);
 

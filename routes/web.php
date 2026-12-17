@@ -15,7 +15,7 @@ Route::get('/', fn(Request $request) => to_route('home', ['locale' => Locales::p
 // Todas as páginas têm o idioma no início do endereço: /pt, /en, /es ou /fr.
 Route::prefix('{locale}')
     ->whereIn('locale', Locales::keys())
-    ->middleware(SetWebLocale::class)
+    ->middleware(['throttle:pages', SetWebLocale::class])
     ->group(function () {
         Route::controller(PageController::class)->group(function () {
             Route::get('/', 'home')->name('home');
@@ -32,7 +32,7 @@ Route::prefix('{locale}')
 
         Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 
-        // O limite de envios "forms" está definido em AppServiceProvider.
+        // Os limites "pages" e "forms" estão definidos em AppServiceProvider.
         Route::middleware('throttle:forms')->group(function () {
             Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
             Route::post('/newsletter', [NewsletterController::class, 'store'])->name('newsletter.store');

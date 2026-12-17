@@ -5,8 +5,12 @@ const CHAR_DELAY = 0.2;
 const CHAR_STAGGER = 0.05;
 const PARALLAX_SPEED = 0.2;
 
-const escapeHtml = (text) =>
-    text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char]);
+const createSpan = (className, ...children) => {
+    const span = document.createElement('span');
+    span.className = className;
+    span.append(...children);
+    return span;
+};
 
 // Separa os títulos [data-split] em letras, que aparecem uma a uma a sair de um desfoque.
 // As palavras nunca se partem e os leitores de ecrã recebem o texto normal.
@@ -17,15 +21,19 @@ export function initHeroTitle() {
         const text = title.textContent.trim();
         let index = 0;
 
-        const words = text.split(/\s+/).map((word) => {
+        const words = text.split(/\s+/).flatMap((word, i) => {
             const chars = [...word].map((char) => {
-                const delay = (CHAR_DELAY + index++ * CHAR_STAGGER).toFixed(2);
-                return `<span class="split__char" style="animation-delay: ${delay}s">${escapeHtml(char)}</span>`;
+                const span = createSpan('split__char', char);
+                span.style.animationDelay = `${(CHAR_DELAY + index++ * CHAR_STAGGER).toFixed(2)}s`;
+                return span;
             });
-            return `<span class="split__word">${chars.join('')}</span>`;
+            const wordSpan = createSpan('split__word', ...chars);
+            return i === 0 ? [wordSpan] : [' ', wordSpan];
         });
 
-        title.innerHTML = `<span class="visually-hidden">${escapeHtml(text)}</span><span aria-hidden="true">${words.join(' ')}</span>`;
+        const animated = createSpan('', ...words);
+        animated.setAttribute('aria-hidden', 'true');
+        title.replaceChildren(createSpan('visually-hidden', text), animated);
     });
 }
 
